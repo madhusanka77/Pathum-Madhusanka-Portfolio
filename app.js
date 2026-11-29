@@ -1,6 +1,43 @@
 "use strict";
 const projects = [
  {
+   "id": "deployx",
+   "title": "DeployX",
+   "subtitle": "Automated Cloud Deployment & CI/CD Platform",
+   "date": "Nov 2026",
+   "type": "Individual project",
+   "role": "Full-stack engineering, cloud deployment & DevOps automation",
+   "categories": [
+     "fullstack",
+     "mobile"
+   ],
+   "summary": "I built a cloud deployment workspace that connects GitHub repositories, runs Docker-based builds, validates CI/CD pipelines with Jenkins and publishes static websites to Cloudflare Pages.",
+   "details": [
+     "Developed a React and Express workspace with GitHub authentication, repository import, project configuration and PostgreSQL-backed deployment history.",
+     "Implemented Docker-based builds for trusted static and React/Vite projects, GitHub webhook-triggered automation and Jenkins validation before automated publishing to Cloudflare Pages.",
+     "Added verified production version rollback, build and publication logs, deployment analytics and backend performance monitoring.",
+     "Released v1.0.0 on GitHub and hosted a read-only public showcase on Cloudflare Pages. The functional backend and build workers run locally; showcase metrics are sample data."
+   ],
+   "tags": [
+     "React",
+     "Node.js",
+     "PostgreSQL",
+     "Docker",
+     "Jenkins",
+     "CI/CD",
+     "Express.js",
+     "GitHub API",
+     "Cloudflare Pages",
+     "REST APIs",
+     "DevOps",
+     "Webhooks"
+   ],
+   "cover": "assets/projects/deployx.webp",
+   "liveUrl": "https://deployx-showcase.pages.dev/",
+   "url": "https://github.com/madhusanka77/DeployX",
+   "button": "View GitHub repository"
+ },
+ {
    "id": "agrovision",
    "title": "AgroVision AI",
    "subtitle": "Intelligent Plant Disease Detection & Explainable AI",
