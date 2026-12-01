@@ -7,10 +7,7 @@ const projects = [
    "date": "Nov 2026",
    "type": "Individual project",
    "role": "Full-stack engineering, cloud deployment & DevOps automation",
-   "categories": [
-     "fullstack",
-     "mobile"
-   ],
+   "categories": ["fullstack", "mobile"],
    "summary": "I built a cloud deployment workspace that connects GitHub repositories, runs Docker-based builds, validates CI/CD pipelines with Jenkins and publishes static websites to Cloudflare Pages.",
    "details": [
      "Developed a React and Express workspace with GitHub authentication, repository import, project configuration and PostgreSQL-backed deployment history.",
@@ -18,20 +15,7 @@ const projects = [
      "Added verified production version rollback, build and publication logs, deployment analytics and backend performance monitoring.",
      "Released v1.0.0 on GitHub and hosted a read-only public showcase on Cloudflare Pages. The functional backend and build workers run locally; showcase metrics are sample data."
    ],
-   "tags": [
-     "React",
-     "Node.js",
-     "PostgreSQL",
-     "Docker",
-     "Jenkins",
-     "CI/CD",
-     "Express.js",
-     "GitHub API",
-     "Cloudflare Pages",
-     "REST APIs",
-     "DevOps",
-     "Webhooks"
-   ],
+   "tags": ["React", "Node.js", "PostgreSQL", "Docker", "Jenkins", "CI/CD", "Express.js", "GitHub API", "Cloudflare Pages", "REST APIs", "DevOps", "Webhooks"],
    "cover": "assets/projects/deployx.webp",
    "liveUrl": "https://deployx-showcase.pages.dev/",
    "url": "https://github.com/madhusanka77/DeployX",
@@ -44,9 +28,7 @@ const projects = [
    "date": "Nov 2026",
    "type": "Individual project",
    "role": "Deep learning, computer vision, explainable AI & dashboard development",
-   "categories": [
-     "ai"
-   ],
+   "categories": ["ai"],
    "summary": "I built a deep learning dashboard that classifies plant leaf diseases, explains predictions with Grad-CAM, and provides crop management guidance and downloadable PDF reports.",
    "details": [
      "Prepared a 4,652-image PlantVillage subset covering 10 healthy and disease classes across tomato, potato and bell pepper, with data augmentation, class weighting and leaf-group leakage checks.",
@@ -54,20 +36,7 @@ const projects = [
      "Implemented Grad-CAM heatmaps, class probability analysis, model comparison charts and confusion matrices to help interpret predictions.",
      "Built and deployed a Streamlit application with a disease library, treatment and prevention guidance, and downloadable PDF analysis reports. Real-world field-image performance requires further validation."
    ],
-   "tags": [
-     "Python",
-     "TensorFlow",
-     "Keras",
-     "Computer Vision",
-     "Deep Learning",
-     "Grad-CAM",
-     "EfficientNetB0",
-     "MobileNetV2",
-     "Transfer Learning",
-     "Streamlit",
-     "Plotly",
-     "ReportLab"
-   ],
+   "tags": ["Python", "TensorFlow", "Keras", "Computer Vision", "Deep Learning", "Grad-CAM", "EfficientNetB0", "MobileNetV2", "Transfer Learning", "Streamlit", "Plotly", "ReportLab"],
    "cover": "assets/projects/agrovision.webp",
    "liveUrl": "https://agrovision-ai-7.streamlit.app/",
    "url": "https://github.com/madhusanka77/AgroVision-AI",
@@ -80,9 +49,7 @@ const projects = [
    "date": "2026",
    "type": "Individual project",
    "role": "Energy analytics, regression modeling and dashboard development",
-   "categories": [
-     "ai"
-   ],
+   "categories": ["ai"],
    "summary": "I built an R Shiny dashboard to predict how much heating and cooling a building needs. Users can change design inputs, compare the predictions and rank building designs.",
    "details": [
      "Built a machine learning pipeline using 768 simulated building configurations to predict heating and cooling loads.",
@@ -90,17 +57,7 @@ const projects = [
      "Trained and evaluated 12 models across six regression algorithms using grouped cross-validation and hyperparameter tuning.",
      "Deployed a dashboard on Posit Connect Cloud with 21 visualizations, model explanations, what-if simulations, bulk predictions and weighted design rankings."
    ],
-   "tags": [
-     "R",
-     "Shiny",
-     "ggplot2",
-     "Plotly",
-     "Random Forest",
-     "XGBoost",
-     "dplyr",
-     "glmnet",
-     "PCA"
-   ],
+   "tags": ["R", "Shiny", "ggplot2", "Plotly", "Random Forest", "XGBoost", "dplyr", "glmnet", "PCA"],
    "liveUrl": "https://01a21c4e-cd7a-35ee-4f51-074caae3c925.share.connect.posit.cloud/",
    "url": "https://github.com/madhusanka77/EnergyWise-AI",
    "button": "View GitHub repository"
@@ -130,10 +87,10 @@ const projects = [
  {id:"medisafe",title:"MediSafe AI",subtitle:"AI pharmacy & clinical assistant",date:"Nov 2026",type:"Individual project",role:"Generative AI & document processing",categories:["ai","fullstack"],summary:"I built a chatbot that answers questions in Sinhala and English. It supports voice input and lets users ask questions about an uploaded PDF.",details:["Integrated the Google Gemini large language model with a React and Spring Boot application.","Implemented English and Sinhala natural language conversations, voice-based input, and AI-assisted PDF report analysis.","Created exportable conversation records for structured information management."],tags:["Java","Spring Boot","React","Gemini API","REST APIs","NLP","Generative AI"],url:"https://github.com/madhusanka77/medisafe-ai-chatbot",button:"View source"},
  {id:"ridelink",title:"RideLink",subtitle:"Microservices ride-sharing system",date:"2026",type:"Group project · 4 members",role:"My contribution: Account Service",categories:["fullstack"],summary:"I built the account service for our ride-sharing project. It handles registration, sign-in and role-based access for the other services.",details:["Developed the Account Service microservice for registration, authentication and user account management.","Implemented JWT-based authentication, role-based access control, REST APIs and MongoDB persistence.","Worked with independent service boundaries and inter-service integration, using feature branches and pull requests."],tags:["Java 21","Spring Boot","Spring Security","MongoDB","JWT","REST APIs","Swagger/OpenAPI","Git"],url:"https://github.com/SachithUdaKara65/AD-RIde-Link/tree/main/account-service",button:"View my module"},
  {id:"gps",title:"Real-Time GPS Tracking",subtitle:"Cross-platform location tracking",date:"2026",type:"Individual project",role:"Mobile development & serverless cloud",categories:["mobile","fullstack"],summary:"I built a GPS tracker for Android and the web. It shows live locations on a map and uses location updates to calculate distance, speed and arrival times.",details:["Built a shared Android and web application using React Native and Expo with interactive OpenStreetMap/Leaflet maps.","Implemented GPS updates, geospatial speed, distance and ETA calculations, plus signal-loss detection.","Integrated a serverless location-history backend using Netlify Functions and Blobs; deployed a web app and Android APK."],tags:["React Native","Expo","JavaScript","OpenStreetMap","Leaflet","Netlify Functions","Netlify Blobs"],url:"https://github.com/madhusanka77/bus-transit-tracker",button:"View source"},
- {id:"lifedrop",title:"LifeDrop",subtitle:"Smart blood bank management",date:"Feb – Mar 2026",type:"Group project",role:"My contribution: Blood Inventory Management",categories:["fullstack"],summary:"I developed the blood inventory module for our blood bank system. It tracks stock levels and expiry dates and alerts staff when supplies run low.",details:["Implemented stock monitoring, collection and expiry date tracking and low-stock alerts.","Developed REST APIs and MySQL database integration for blood inventory operations.","Collaborated with team members to integrate the inventory module into the overall application."],tags:["Java","Spring Boot","React","MySQL","Spring Data JPA","REST APIs"],url:"https://github.com/madhusanka77/blood-bank-management-system",button:"View repository"},
- {id:"assignment",title:"Assignment Service",subtitle:"Web application & software quality",date:"Dec 2025 – Feb 2026",type:"Team project · 2 members",role:"My contribution: Quality Assurance & Code Review",categories:["qa","fullstack"],summary:"A teammate and I worked on this assignment service. My role was quality management. I checked the frontend and backend code and discussed fixes with my teammate.",details:["Reviewed frontend and backend code to identify defects, maintainability issues and improvement opportunities.","Collaborated with the developer to improve code quality and application reliability.","Worked with a project stack including Spring Boot, React, PostgreSQL and cloud deployment technologies."],tags:["Code review","Software QA","Java","Spring Boot","React","PostgreSQL","AWS EC2","Azure","Oracle Cloud","Nginx","Vercel"],url:"https://www.assignmentservice.net",button:"Visit website"},
- {id:"orbit",title:"Orbit",subtitle:"Project management system",date:"Feb 2026",type:"Individual project",role:"Full-stack MERN development",categories:["fullstack"],summary:"I built a shared workspace for organizing projects and tasks. The dashboard calculates progress from task statuses so people can see what’s still open.",details:["Developed a full-stack project and workspace management platform with RESTful APIs.","Implemented JWT authentication, Bcrypt password hashing, automated email verification and role-based access.","Built a dynamic task dashboard with project completion calculations, task statuses and a glassmorphism interface."],tags:["React","Node.js","Express","MongoDB","Mongoose","JWT","Nodemailer","CSS"],url:"https://github.com/madhusanka77/Orbit-Project-Management-System",button:"View source"},
- {id:"smartcampus",title:"SmartCampus",subtitle:"Campus management system",date:"2025",type:"Individual project",role:"Full-stack MERN development",categories:["fullstack"],summary:"I built a campus app where students can download course materials and book lecture halls. Administrators have a separate dashboard to manage resources.",details:["Built separate student and admin dashboards using the MERN stack.","Implemented academic resource uploads, categorization and downloads, lecture hall booking and profile management.","Integrated email verification, notifications, password hashing, JWT and role-based authentication."],tags:["React","Node.js","Express","MongoDB","JavaScript","HTML","CSS","JWT","Bcrypt"],url:"https://github.com/madhusanka77/SmartCampus",button:"View source"}
+ {id:"lifedrop",title:"LifeDrop",subtitle:"Smart blood bank management",date:"Feb – Mar 2026",type:"Group project",role:"My contribution: Blood Inventory Management",categories:["fullstack"],summary:"I developed the blood inventory module for our blood bank system. The frontend is deployed on Vercel; login, registration and live inventory operations require the backend API to be deployed and connected.",details:["Implemented stock monitoring, collection and expiry date tracking and low-stock alerts as part of the blood inventory module.","Developed REST APIs and MySQL database integration for blood inventory operations.","Collaborated with team members to integrate the inventory module into the overall application.","Deployed the React frontend to Vercel. The current public deployment provides the frontend UI; backend-powered features are not yet connected to a production backend."],tags:["Java","Spring Boot","React","MySQL","Spring Data JPA","REST APIs"],liveUrl:"https://blood-bank-management-system-livid.vercel.app/",url:"https://github.com/madhusanka77/blood-bank-management-system",button:"View repository"},
+ {id:"assignment",title:"Assignment Service",subtitle:"Web application & software quality",date:"Dec 2025 – Feb 2026",type:"Team project · 2 members",role:"My contribution: Quality Assurance & Code Review",categories:["qa","fullstack"],summary:"A teammate and I worked on this assignment service. My role was quality management. I checked the frontend and backend code and discussed fixes with my teammate.",details:["Reviewed frontend and backend code to identify defects, maintainability issues and improvement opportunities.","Collaborated with the developer to improve code quality and application reliability.","Worked with a project stack including Spring Boot, React, PostgreSQL and cloud deployment technologies."],tags:["Code review","Software QA","Java","Spring Boot","React","PostgreSQL","AWS EC2","Azure","Oracle Cloud","Nginx","Vercel"],liveUrl:"https://www.assignmentservice.net",button:"Visit website"},
+ {id:"orbit",title:"Orbit",subtitle:"Project management system",date:"Feb 2026",type:"Individual project",role:"Full-stack MERN development",categories:["fullstack"],summary:"I built a shared workspace for organizing projects and tasks. The dashboard calculates progress from task statuses so people can see what’s still open.",details:["Developed a full-stack project and workspace management platform with RESTful APIs.","Implemented JWT authentication, Bcrypt password hashing, automated email verification and role-based access.","Built a dynamic task dashboard with project completion calculations, task statuses and a glassmorphism interface."],tags:["React","Node.js","Express","MongoDB","Mongoose","JWT","Nodemailer","CSS"],liveUrl:"https://orbit-project-management-system-eight.vercel.app/",url:"https://github.com/madhusanka77/Orbit-Project-Management-System",button:"View source"},
+ {id:"smartcampus",title:"SmartCampus",subtitle:"Campus management system",date:"2025",type:"Individual project",role:"Full-stack MERN development",categories:["fullstack"],summary:"I built a campus app where students can download course materials and book lecture halls. Administrators have a separate dashboard to manage resources.",details:["Built separate student and admin dashboards using the MERN stack.","Implemented academic resource uploads, categorization and downloads, lecture hall booking and profile management.","Integrated email verification, notifications, password hashing, JWT and role-based authentication."],tags:["React","Node.js","Express","MongoDB","JavaScript","HTML","CSS","JWT","Bcrypt"],liveUrl:"https://smart-campus-psi-two.vercel.app/",url:"https://github.com/madhusanka77/SmartCampus",button:"View source"}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const grid=document.getElementById("project-grid");
@@ -148,15 +105,15 @@ function projectLink(project, url, label, icon, withText) {
 }
 function projectLinks(project, withText = false) {
   const links = [];
-  if (project.liveUrl) {
-    links.push(projectLink(project, project.liveUrl, "Open live app", liveIcon, withText));
+  if (project.liveUrl) links.push(projectLink(project, project.liveUrl, "Open live app", liveIcon, withText));
+  if (project.url) {
+    const icon = project.url.startsWith("https://github.com/") ? githubIcon : linkIcon;
+    links.push(projectLink(project, project.url, project.button, icon, withText));
   }
-  const icon = project.url.startsWith("https://github.com/") ? githubIcon : linkIcon;
-  links.push(projectLink(project, project.url, project.button, icon, withText));
   return links.join("");
 }
 const infoIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10.5v6m0-9v1"/></svg>';
-const githubIcon = document.querySelector('.socials a[aria-label="GitHub profile"] svg').outerHTML;
+const githubIcon = document.querySelector('.socials a[aria-label="GitHub profile"] svg').outerHTML.replace("<svg", '<svg class="icon" aria-hidden="true"');
 const featuredCount = 6;
 function renderProjects() {
   grid.innerHTML = projects.map((p, index) => {
