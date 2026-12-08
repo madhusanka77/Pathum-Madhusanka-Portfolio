@@ -1,6 +1,25 @@
 "use strict";
 const projects = [
  {
+   "id": "ipo-lens",
+   "title": "IPO Lens",
+   "subtitle": "AI-Powered IPO Analytics & Research Platform",
+   "date": "Dec 2026",
+   "type": "Individual project",
+   "role": "Machine learning, explainable AI, full-stack engineering & DevOps",
+   "categories": ["ai", "fullstack"],
+   "summary": "I built an interactive IPO research platform combining machine learning, explainable AI and market analytics. The public demo uses fictional data and precomputed model results for educational purposes.",
+   "details": [
+     "Compared Logistic Regression, Random Forest, XGBoost and an artificial neural network using chronological data splits and balanced accuracy for model selection.",
+     "Implemented feature importance, permutation importance and individual Shapley explanations to interpret model classifications.",
+     "Built a six-page React dashboard, FastAPI REST API and PostgreSQL database, with Docker Compose and automated GitHub Actions testing.",
+     "Deployed a static Vercel showcase with 319 fictional IPO records, 64 precomputed classifications and 64 explanations. The live API and database run locally; this demo is not investment guidance."
+   ],
+   "tags": ["Python", "React", "FastAPI", "PostgreSQL", "Scikit-learn", "Explainable AI", "TensorFlow", "Keras", "Random Forest", "Docker", "GitHub Actions", "Vercel"],
+   "cover": "assets/projects/ipo-lens.webp",
+   "liveUrl": "https://ipo-lens-demo-lr9t.vercel.app/#/"
+ },
+ {
    "id": "deployx",
    "title": "DeployX",
    "subtitle": "Automated Cloud Deployment & CI/CD Platform",
