@@ -118,7 +118,7 @@ em{font-family:var(--serif);font-weight:400;color:var(--ink);letter-spacing:-.03
 .tech-band .hero-particles{z-index:-1;pointer-events:none;opacity:.6}
 .tech-band h2{margin:0;color:#adb5c6;font-size:16px;font-weight:450}
 .tech-marquee{margin:35px 0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-.tech-track{display:flex;width:max-content;animation:tech-scroll 78s linear infinite}
+.tech-track{display:flex;width:max-content;animation:tech-scroll 156s linear infinite}
 .tech-row{display:flex;align-items:center;gap:clamp(36px,4vw,74px);padding-right:clamp(36px,4vw,74px)}
 .tech-row span{font-size:clamp(19px,1.45vw,25px);font-weight:650;color:#8b93a5;white-space:nowrap}
 .tech-band:hover .tech-track,.tech-band:focus-within .tech-track{animation-play-state:paused}
@@ -188,7 +188,8 @@ em{font-family:var(--serif);font-weight:400;color:var(--ink);letter-spacing:-.03
 .button.details:hover{border-color:var(--bright)}
 .project-links .button{font-size:14px;padding:8px 14px}
 .skills-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.skill-group{padding:23px}
+.skill-group{padding:23px;min-width:0}
+.skill-group .tags span{max-width:100%;overflow-wrap:anywhere}
 .skill-group h3,.credential h3{margin-top:0}
 .skill-group h3{margin-bottom:15px}
 .journey-layout,.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,62px)}
@@ -273,3 +274,56 @@ a.contact-item:hover strong{color:var(--bright)}
 }
 @media(max-width:370px){.focus-list{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+/* Hero heading — bidirectional typewriter animation */
+.hero h1 .typing-char {
+  color: inherit;
+  position: relative;
+}
+.hero h1 .typing-char.is-untyped {
+  visibility: hidden; /* Reserve the final heading's space while animating. */
+}
+.hero h1 .typing-char[data-typing-cursor]::before {
+  content: "";
+  visibility: visible;
+  position: absolute;
+  top: .12em;
+  width: 3px;
+  height: .82em;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: hero-cursor-blink .8s step-end infinite;
+  pointer-events: none;
+}
+.hero h1 .typing-char[data-typing-cursor="start"]::before {
+  left: 0;
+}
+.hero h1 .typing-char[data-typing-cursor="end"]::before {
+  left: calc(100% - 1px);
+}
+@keyframes hero-cursor-blink {
+  50% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 .typing-char.is-untyped { visibility: visible; }
+  .hero h1 .typing-char[data-typing-cursor]::before { display: none; }
+}
+
+/* Scroll reveal — section labels, headings and heading descriptions. */
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-reveal > .kicker,
+  .scroll-reveal > h2,
+  .section-heading.scroll-reveal > p:not(:empty) {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 1.25s ease, transform 1.4s cubic-bezier(.22, 1, .36, 1);
+  }
+  .scroll-reveal.scroll-reveal-visible > .kicker,
+  .scroll-reveal.scroll-reveal-visible > h2,
+  .section-heading.scroll-reveal.scroll-reveal-visible > p:not(:empty) {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .scroll-reveal.scroll-reveal-visible > h2 { transition-delay: .18s; }
+  .section-heading.scroll-reveal.scroll-reveal-visible > p:not(:empty) { transition-delay: .36s; }
+}

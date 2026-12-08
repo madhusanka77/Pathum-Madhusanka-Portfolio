@@ -1,4 +1,103 @@
 "use strict";
+
+// Animate the hero heading in both directions: type left → right, then erase right → left.
+function animateHeroHeading() {
+  const heading = document.getElementById("hero-heading");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!heading || reducedMotion.matches) return;
+
+  const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+
+  const characters = [];
+  for (const node of nodes) {
+    const fragment = document.createDocumentFragment();
+    for (const letter of node.textContent) {
+      const char = document.createElement("span");
+      char.className = "typing-char is-untyped";
+      char.textContent = letter;
+      fragment.append(char);
+      characters.push(char);
+    }
+    node.replaceWith(fragment);
+  }
+
+  const typingSpeed = 120;
+  const deletingSpeed = 90;
+  const startDelay = 220;
+  const turnDelay = 700;
+  const restartDelay = 380;
+  let visibleCount = 0;
+  let direction = 1;
+
+  function clearCursor() {
+    characters.forEach(char => char.removeAttribute("data-typing-cursor"));
+  }
+
+  function showAllCharacters() {
+    characters.forEach(char => {
+      char.classList.remove("is-untyped");
+      char.removeAttribute("data-typing-cursor");
+    });
+  }
+
+  function placeCursor() {
+    clearCursor();
+    if (!characters.length) return;
+
+    if (direction === 1) {
+      const target = characters[visibleCount] || characters[characters.length - 1];
+      target.setAttribute("data-typing-cursor", "start");
+      return;
+    }
+
+    if (visibleCount > 0) {
+      characters[visibleCount - 1].setAttribute("data-typing-cursor", "end");
+      return;
+    }
+
+    characters[0].setAttribute("data-typing-cursor", "start");
+  }
+
+  function step() {
+    if (reducedMotion.matches) {
+      showAllCharacters();
+      return;
+    }
+
+    if (direction === 1) {
+      if (visibleCount < characters.length) {
+        characters[visibleCount].classList.remove("is-untyped");
+        visibleCount++;
+        placeCursor();
+        window.setTimeout(step, typingSpeed);
+        return;
+      }
+      direction = -1;
+      placeCursor();
+      window.setTimeout(step, turnDelay);
+      return;
+    }
+
+    if (visibleCount > 0) {
+      characters[visibleCount - 1].classList.add("is-untyped");
+      visibleCount--;
+      placeCursor();
+      window.setTimeout(step, deletingSpeed);
+      return;
+    }
+
+    direction = 1;
+    placeCursor();
+    window.setTimeout(step, restartDelay);
+  }
+
+  placeCursor();
+  window.setTimeout(step, startDelay);
+}
+animateHeroHeading();
+
 const projects = [
  {
    "id": "ipo-lens",
@@ -224,8 +323,13 @@ form.addEventListener("submit",e=>{
  window.location.href="mailto:madhusanka.path@gmail.com?subject="+encodeURIComponent("Portfolio enquiry from " + data.get("name"))+"&body="+encodeURIComponent(message);
 });
 
+// Keep the full skills list in sync with the CV cards; only technical skills scroll.
 const skillNames = [...new Set(Array.from(
   document.querySelectorAll("#skills .tags span"), tag => tag.textContent.trim()
+))];
+const technicalSkillNames = [...new Set(Array.from(
+  document.querySelectorAll("#skills .skill-group:not([data-nontechnical]) .tags span"),
+  tag => tag.textContent.trim()
 ))];
 const marquee = document.querySelector(".tech-marquee");
 const track = marquee.querySelector(".tech-track");
@@ -237,11 +341,25 @@ for (const name of skillNames) {
   const pill = document.createElement("li");
   pill.textContent = name;
   pills.append(pill);
+}
+for (const name of technicalSkillNames) {
   const label = document.createElement("span");
   label.textContent = name;
   row.append(label);
 }
 track.append(row, row.cloneNode(true));
+// Cap the scrolling speed even when new skills lengthen the marquee.
+function updateMarqueeDuration() {
+  const width = row.getBoundingClientRect().width;
+  if (width > 0) track.style.animationDuration = `${Math.max(156, width / 40)}s`;
+}
+updateMarqueeDuration();
+if ("ResizeObserver" in window) {
+  const marqueeObserver = new ResizeObserver(updateMarqueeDuration);
+  marqueeObserver.observe(row);
+} else {
+  window.addEventListener("resize", updateMarqueeDuration);
+}
 toggleSkills.hidden = false;
 toggleSkills.addEventListener("click", () => {
   const expanding = pills.hidden;
@@ -250,3 +368,37 @@ toggleSkills.addEventListener("click", () => {
   toggleSkills.setAttribute("aria-expanded", String(expanding));
   toggleSkills.textContent = expanding ? "Show less" : "See all skills";
 });
+// Reveal the five section headings once as they enter the viewport.
+function initSectionScrollReveal() {
+  if (!("IntersectionObserver" in window)) return;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (reducedMotion.matches) return;
+
+  const groups = [
+    document.querySelector("#about .about-story"),
+    ...document.querySelectorAll("#projects .section-heading, #skills .section-heading, #journey .section-heading, #contact .section-heading")
+  ].filter(Boolean);
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const group = entry.target.parentElement;
+      group.classList.add("scroll-reveal-visible");
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: 0.15 });
+
+  for (const group of groups) {
+    const heading = group.querySelector("h2");
+    if (!heading) continue;
+    group.classList.add("scroll-reveal");
+    observer.observe(heading);
+  }
+
+  // Never hide content again if reduced motion is enabled mid-session.
+  reducedMotion.addEventListener("change", event => {
+    if (!event.matches) return;
+    observer.disconnect();
+    groups.forEach(group => group.classList.remove("scroll-reveal"));
+  });
+}
+initSectionScrollReveal();
