@@ -11,6 +11,12 @@
 <script src="app.js" defer></script>
 </head>
 <body>
+<!-- Decorative, fixed background for the lower page. Hero retains its own atmosphere. -->
+<div class="lower-atmosphere" aria-hidden="true">
+  <div class="lower-aurora"></div>
+  <div class="lower-grid"></div>
+  <div class="hero-particles lower-particles"></div>
+</div>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="nav-wrap">
@@ -60,7 +66,37 @@
       <p>Team projects have shown me another side of development. I've contributed to blood inventory management, developed account services, and reviewed code alongside a teammate, strengthening teamwork.</p>
       <p class="about-note">I’m looking for an internship where I can keep building software and learn from the people who will use it.</p>
     </div>
-    <div class="focus-list"><article class="focus-item"><div class="focus-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></svg></div><h3>Backend development</h3><p>I built RideLink’s account service so riders and drivers could register and sign in.</p></article><article class="focus-item"><div class="focus-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v17h18M6 15l4-5 4 2 6-8"/><circle cx="10" cy="10" r="1"/><circle cx="14" cy="12" r="1"/></svg></div><h3>AI &amp; data science</h3><p>I’ve built predictive models, a Sinhala and English chatbot with Gemini, and an explainable deep learning system for plant disease detection.</p></article><article class="focus-item"><div class="focus-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></svg></div><h3>Mobile &amp; cloud</h3><p>My GPS tracker shows live locations on a map and saves location history with Netlify Functions.</p></article><article class="focus-item"><div class="focus-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 12 3 3 6-6"/></svg></div><h3>Code review</h3><p>On a two-person assignment platform, I reviewed the frontend and backend code with my teammate.</p></article></div></div>
+    <div class="focus-list">
+      <article class="focus-item">
+        <div class="focus-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a3 3 0 0 0-5.8 1A4 4 0 0 0 4 12a4 4 0 0 0 2.2 6A3 3 0 0 0 12 19V4Zm0 0a3 3 0 0 1 5.8 1A4 4 0 0 1 20 12a4 4 0 0 1-2.2 6A3 3 0 0 1 12 19M7 8c0 2 1 3 3 3m7-3c0 2-1 3-3 3M7 16h3m4 0h3"/></svg>
+        </div>
+        <h3>AI &amp; Data Science</h3>
+        <p>I develop intelligent solutions using machine learning, deep learning, computer vision, predictive analytics, and explainable AI.</p>
+      </article>
+      <article class="focus-item">
+        <div class="focus-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></svg>
+        </div>
+        <h3>Full-Stack Development</h3>
+        <p>I build responsive web applications, scalable backend services, REST APIs, and database-driven systems using modern technologies.</p>
+      </article>
+      <article class="focus-item">
+        <div class="focus-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16.5a4.5 4.5 0 0 0-1.5-8.7A6.5 6.5 0 0 0 6 8.5 4.5 4.5 0 0 0 6.5 17H8m4-6v10m-3-7 3-3 3 3m-6 4 3 3 3-3"/></svg>
+        </div>
+        <h3>Cloud &amp; DevOps</h3>
+        <p>I work with cloud platforms, containerization, CI/CD pipelines, and application deployment to support reliable software delivery.</p>
+      </article>
+      <article class="focus-item">
+        <div class="focus-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v5c0 5 3.4 8.3 8 10 4.6-1.7 8-5 8-10V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+        </div>
+        <h3>Software Quality Assurance</h3>
+        <p>I focus on software reliability, code reviews, API testing, defect identification, and improving code quality and maintainability.</p>
+      </article>
+    </div>
+  </div>
 </section>
 <section class="section project-section" id="projects">
   <div class="container">
