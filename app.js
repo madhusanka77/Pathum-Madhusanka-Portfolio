@@ -99,6 +99,41 @@ function animateHeroHeading() {
 animateHeroHeading();
 
 const projects = [
+  {
+    "id": "oceanlens",
+    "title": "OceanLens",
+    "subtitle": "Ocean Activity Intelligence Platform",
+    "date": "Dec 2026",
+    "type": "Individual project",
+    "role": "Geospatial analytics, machine learning, full-stack engineering & DevOps",
+    "categories": [
+      "ai",
+      "fullstack"
+    ],
+    "summary": "I built an ocean activity intelligence platform focused on Sri Lanka, combining fishing activity exploration, marine environmental analytics, interactive maps and machine learning tools.",
+    "details": [
+      "Developed interactive geospatial dashboards for exploring fishing activity and marine environmental conditions around Sri Lanka.",
+      "Integrated historical analytics, marine weather exploration, machine learning experiments and optimization tools.",
+      "Built a React and TypeScript frontend with a Python backend, PostgreSQL, Docker Compose and automated GitHub Actions workflows.",
+      "Published a Vercel showcase and a GitHub repository. The full local stack provides backend and database functionality."
+    ],
+    "tags": [
+      "Python",
+      "React",
+      "TypeScript",
+      "FastAPI",
+      "PostgreSQL",
+      "Machine Learning",
+      "Geospatial Analytics",
+      "Docker",
+      "GitHub Actions",
+      "Vercel"
+    ],
+    "cover": "assets/projects/oceanlens.webp",
+    "liveUrl": "https://ocean-lens-platform.vercel.app/",
+    "url": "https://github.com/madhusanka77/OceanLens-Platform",
+    "button": "View GitHub repository"
+  },
  {
    "id": "ipo-lens",
    "title": "IPO Lens",
