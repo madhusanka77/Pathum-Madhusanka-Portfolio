@@ -1,220 +1,1871 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10141e">
-<meta name="description" content="Pathum Madhusanka — SLIIT IT undergraduate, full-stack developer, and AI & data science enthusiast. Explore fourteen projects and technical expertise.">
-<title>Pathum Madhusanka | Developer Portfolio</title>
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css">
-<script src="app.js" defer></script>
-</head>
-<body>
-<!-- Decorative, fixed background for the lower page. Hero retains its own atmosphere. -->
-<div class="lower-atmosphere" aria-hidden="true">
-  <div class="lower-aurora"></div>
-  <div class="lower-grid"></div>
-  <div class="hero-particles lower-particles"></div>
-</div>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="nav-wrap">
-    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><span></span><span></span><span></span></button>
-    <nav id="navigation" aria-label="Main navigation">
-      <a href="#about">About</a><a href="#projects">Projects</a><a href="#journey">Experience</a><a href="#contact">Contact Me</a>
-    </nav>
-    <a class="nav-cta" href="#contact">Get in touch</a>
-  </div>
-</header>
-<main id="main">
-<section class="hero-scene" id="home">
-  <div class="hero-atmosphere" aria-hidden="true">
-    <div class="hero-grid"></div>
-    <div class="hero-particles"></div>
-  </div>
-  <div class="hero container">
-  <div class="hero-copy">
-    <div class="eyebrow">IT undergraduate at SLIIT</div>
-    <h1 id="hero-heading" aria-label="Hi, I’m Pathum Madhusanka.">Hi, I’m <span>Pathum</span><br><em>Madhusanka.</em></h1>
-    <p>Hi, I’m Pathum Madhusanka, a third-year Information Technology undergraduate at SLIIT. My academic work spans full-stack and mobile development, data analysis, machine learning, deep learning and computer vision, using Java, Python, JavaScript, and SQL.</p>
-    <div class="hero-actions">
-      <a class="button primary" href="#contact">Get in touch</a>
-      <a class="button secondary" href="assets/S_Pathum_Madhusanka_CV.pdf" download><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Download CV</a>
-    </div>
-    <div class="socials"><span>Find me on</span><a href="https://github.com/madhusanka77" target="_blank" rel="noopener" aria-label="GitHub profile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.25.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.64 1.23 3.28.94.1-.72.39-1.23.71-1.51-2.5-.29-5.13-1.25-5.13-5.57 0-1.23.44-2.24 1.15-3.03-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.09 1.16a10.7 10.7 0 0 1 5.62 0c2.15-1.46 3.09-1.16 3.09-1.16.61 1.55.23 2.7.11 2.98.71.79 1.15 1.8 1.15 3.03 0 4.33-2.63 5.28-5.14 5.56.4.35.76 1.04.76 2.1v3.1c0 .29.2.64.77.53A11.25 11.25 0 0 0 12 .75Z"/></svg></a><a href="https://www.linkedin.com/in/pathum-madhusanka-9b2264277/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 2H3.7A1.7 1.7 0 0 0 2 3.7v16.6A1.7 1.7 0 0 0 3.7 22h16.6a1.7 1.7 0 0 0 1.7-1.7V3.7A1.7 1.7 0 0 0 20.3 2ZM8 19H5V9h3ZM6.5 7.7a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4ZM19 19h-3v-5.1c0-1.3-.5-2.2-1.7-2.2-1.3 0-2 1-2 2.2V19h-3V9h3v1.4a3.3 3.3 0 0 1 2.9-1.6c2.2 0 3.8 1.4 3.8 4.5Z"/></svg></a><a href="mailto:madhusanka.path@gmail.com" aria-label="Email Pathum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 6 8 7 8-7"/></svg></a></div>
-  </div>
-  <img class="hero-portrait" src="assets/pathum-madhusanka.jpg" width="1254" height="1254" alt="Pathum Madhusanka at a lectern with a microphone" fetchpriority="high">
-  </div>
-</section>
-<section class="tech-band" aria-labelledby="tech-title">
-  <div class="hero-particles" aria-hidden="true"></div>
-  <h2 id="tech-title">Technologies I work with</h2>
-  <div class="tech-marquee" aria-hidden="true"><div class="tech-track"></div></div>
-  <ul class="tech-pills" id="tech-pills" hidden></ul>
-  <button class="tech-toggle" type="button" aria-expanded="false" aria-controls="tech-pills" hidden>See all skills</button>
-  <noscript><a class="text-link" href="#skills">See all skills</a></noscript>
-</section>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fefafa" />
+    <meta
+      name="description"
+      content="Pathum Madhusanka — SLIIT IT undergraduate, full-stack developer, and AI & data science enthusiast. Explore fourteen projects and technical expertise."
+    />
+    <title>Pathum Madhusanka | Developer Portfolio</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="assets/fonts/playfair-display-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
 
-<section class="section container" id="about">
-  <div class="about-layout">
-    <div class="about-story">
-      <span class="kicker">About me</span>
-      <h2 class="editorial-heading">From curiosity<br>to <em>writing code.</em></h2>
-      <p>I completed a Diploma in Business IT after my A/Ls. Today I’m in my third year at SLIIT, specializing in Information Technology.</p>
-      <p>I enjoy exploring how technology can solve real-world problems. My interests span software engineering, artificial intelligence, machine learning, and data science. I’m passionate about turning ideas into practical solutions, experimenting with new technologies, and continuously improving my technical skills through hands-on development.</p>
-      <p>Team projects have shown me another side of development. I've contributed to blood inventory management, developed account services, and reviewed code alongside a teammate, strengthening teamwork.</p>
-      <p class="about-note">I’m looking for an internship where I can keep building software and learn from the people who will use it.</p>
-    </div>
-    <div class="focus-list">
-      <article class="focus-item">
-        <div class="focus-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a3 3 0 0 0-5.8 1A4 4 0 0 0 4 12a4 4 0 0 0 2.2 6A3 3 0 0 0 12 19V4Zm0 0a3 3 0 0 1 5.8 1A4 4 0 0 1 20 12a4 4 0 0 1-2.2 6A3 3 0 0 1 12 19M7 8c0 2 1 3 3 3m7-3c0 2-1 3-3 3M7 16h3m4 0h3"/></svg>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="nav-wrap wrap">
+        <a class="brand" href="#home" aria-label="Pathum Madhusanka, home">P<span>.</span>M</a>
+        <button aria-controls="navigation" aria-expanded="false" aria-label="Open navigation" class="menu-toggle">
+          <span></span><span></span><span></span>
+        </button>
+        <nav id="navigation" aria-label="Main navigation">
+          <a href="#home" aria-current="location">Home</a>
+          <a href="#about">About</a><a href="#skills">Skills</a>
+          <a href="#journey" aria-label="Education and experience">Education</a>
+          <a href="#projects">Projects</a><a href="#credentials">Credentials</a>
+          <a href="#contact">Contact</a>
+          <a class="mobile-cv" href="assets/S_Pathum_Madhusanka_CV.pdf" target="_blank" rel="noopener">View CV</a>
+        </nav>
+        <a class="button primary nav-cta" href="assets/S_Pathum_Madhusanka_CV.pdf" target="_blank" rel="noopener"
+          >View CV</a
+        >
+      </div>
+    </header>
+    <main id="main">
+      <section id="home" aria-labelledby="hero-heading">
+        <div class="hero wrap">
+          <div class="socials">
+            <span class="sr-only">Find me on</span
+            ><a aria-label="GitHub profile" href="https://github.com/madhusanka77" rel="noopener" target="_blank"
+              ><svg fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.25.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.64 1.23 3.28.94.1-.72.39-1.23.71-1.51-2.5-.29-5.13-1.25-5.13-5.57 0-1.23.44-2.24 1.15-3.03-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.09 1.16a10.7 10.7 0 0 1 5.62 0c2.15-1.46 3.09-1.16 3.09-1.16.61 1.55.23 2.7.11 2.98.71.79 1.15 1.8 1.15 3.03 0 4.33-2.63 5.28-5.14 5.56.4.35.76 1.04.76 2.1v3.1c0 .29.2.64.77.53A11.25 11.25 0 0 0 12 .75Z"
+                ></path></svg></a
+            ><a
+              aria-label="LinkedIn profile"
+              href="https://www.linkedin.com/in/pathum-madhusanka-9b2264277/"
+              rel="noopener"
+              target="_blank"
+              ><svg fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M20.3 2H3.7A1.7 1.7 0 0 0 2 3.7v16.6A1.7 1.7 0 0 0 3.7 22h16.6a1.7 1.7 0 0 0 1.7-1.7V3.7A1.7 1.7 0 0 0 20.3 2ZM8 19H5V9h3ZM6.5 7.7a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4ZM19 19h-3v-5.1c0-1.3-.5-2.2-1.7-2.2-1.3 0-2 1-2 2.2V19h-3V9h3v1.4a3.3 3.3 0 0 1 2.9-1.6c2.2 0 3.8 1.4 3.8 4.5Z"
+                ></path></svg></a
+            ><a aria-label="Email Pathum" href="mailto:madhusanka.path@gmail.com"
+              ><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect height="14" rx="2" width="18" x="3" y="5"></rect>
+                <path d="m4 6 8 7 8-7"></path></svg
+            ></a>
+          </div>
+          <div class="hero-copy">
+            <div class="eyebrow">IT undergraduate at SLIIT</div>
+            <h1 aria-label="Hi, I’m Pathum Madhusanka." id="hero-heading">Hi, I’m <span>Pathum</span><br /><span>Madhusanka.</span></h1>
+            <p>
+              Hi, I’m Pathum Madhusanka, a third-year Information Technology undergraduate at SLIIT. My academic
+              work spans full-stack and mobile development, data analysis, machine learning, deep learning and
+              computer vision, using Java, Python, JavaScript, and SQL.
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="#contact">Get in touch</a>
+              <a class="button secondary" download="" href="assets/S_Pathum_Madhusanka_CV.pdf"
+                ><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"></path>
+                </svg>
+                Download CV</a
+              >
+            </div>
+          </div>
+          <div class="portrait">
+            <svg aria-hidden="true" width="0" height="0" style="position: absolute">
+              <defs>
+                <!-- Outline in the original 1254px photo coordinates. The JPEG stays untouched. -->
+                <clipPath id="speaker" clipPathUnits="objectBoundingBox">
+                  <path
+                    transform="scale(.0007974481659)"
+                    clip-rule="evenodd"
+                    d="
+M0 1254 V773 L181 812 Q198 759 232 732 L235 728 260 706
+L491 488 Q500 482 508 468 L522 443 527 423
+Q524 415 531 406 L541 394 C554 383 575 398 567 415 Q554 436 546 435
+L531 450 514 478 Q507 489 496 498 L268 713 242 739 Q212 770 196 815
+L287 836 Q298 822 311 833 L316 834 Q339 822 345 822 L371 807 Q383 804 412 784 Q420 775 431 774 Q430 760 443 749
+C455 717 485 686 500 661 Q508 638 525 617 Q527 599 536 589 Q540 538 570 527 Q591 513 616 507 L650 471 644 461
+Q611 464 600 444 L590 412 Q580 401 581 392 L582 387 Q579 368 579 354 Q552 360 548 354 Q543 348 539 313 Q547 306 570 303 Q569 296 577 282 Q560 266 570 243 Q560 238 559 226 L551 229 554 211 C546 200 569 174 581 178 Q588 171 607 169 L601 160 612 163 Q596 151 607 147 L618 147 Q623 101 680 114 Q700 105 723 126 Q755 128 781 156 Q769 148 750 144 Q793 156 799 179 Q825 207 821 244 Q833 265 832 274 L829 280 Q833 296 817 315 Q810 337 790 354 Q784 367 780 394 Q775 411 768 422 Q780 420 786 435 L809 468 Q820 468 832 476 C908 500 943 521 960 555 Q983 596 975 641 Q970 680 970 747 L966 827 969 894 Q984 940 957 966 Q945 990 913 1016 L936 1063 Q918 1062 886 1068 L884 1092 919 1107 918 1254 Z
+M395 911 L564 971 Q569 953 570 942 Q569 908 576 883 Q573 848 587 820 Q574 803 570 773 Q551 787 501 842 Q475 877 396 903 L390 904 Z
+M545 319 Q547 347 552 353 Q562 355 578 351 L579 325 Z
+M548 314 L576 319 570 306 Q554 308 548 314 Z
+M625 146 L631 146 Q626 133 641 119 Q626 125 625 146 Z
+M636 144 L656 142 Q663 125 679 118 Q632 112 636 144 Z
+M680 139 Q701 130 716 129 Q698 103 680 139 Z
+M666 141 L671 140 Q675 123 688 117 Q674 122 666 141 Z"
+                  />
+                </clipPath>
+              </defs>
+            </svg>
+            <img
+              alt="Pathum Madhusanka at a lectern with a microphone"
+              class="hero-portrait"
+              fetchpriority="high"
+              height="1254"
+              src="assets/pathum-madhusanka.jpg"
+              width="1254"
+            />
+          </div>
         </div>
-        <h3>AI &amp; Data Science</h3>
-        <p>I develop intelligent solutions using machine learning, deep learning, computer vision, predictive analytics, and explainable AI.</p>
-      </article>
-      <article class="focus-item">
-        <div class="focus-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></svg>
+      </section>
+      <section class="section wrap" id="about">
+        <div class="section-heading"><h2>About me</h2></div>
+        <div class="story">
+          <div class="bio">
+            <h3>From curiosity to writing code.</h3>
+            <div class="columns">
+              <div>
+                <p>
+                  I completed a Diploma in Business IT after my A/Ls. Today I’m in my third year at SLIIT,
+                  specializing in Information Technology.
+                </p>
+                <p>
+                  I enjoy exploring how technology can solve real-world problems. My interests span software
+                  engineering, artificial intelligence, machine learning, and data science. I’m passionate about
+                  turning ideas into practical solutions, experimenting with new technologies, and continuously
+                  improving my technical skills through hands-on development.
+                </p>
+              </div>
+              <div>
+                <p>
+                  Team projects have shown me another side of development. I've contributed to blood inventory
+                  management, developed account services, and reviewed code alongside a teammate, strengthening
+                  teamwork.
+                </p>
+                <p class="about-note">
+                  I’m looking for an internship where I can keep building software and learn from the people who
+                  will use it.
+                </p>
+                <a class="button primary" href="#contact">Contact Me</a>
+              </div>
+            </div>
+          </div>
+          <figure>
+            <img
+              src="assets/pathum-madhusanka.jpg"
+              loading="lazy"
+              width="1254"
+              height="1254"
+              alt="Pathum Madhusanka at a lectern with a microphone"
+            />
+          </figure>
         </div>
-        <h3>Full-Stack Development</h3>
-        <p>I build responsive web applications, scalable backend services, REST APIs, and database-driven systems using modern technologies.</p>
-      </article>
-      <article class="focus-item">
-        <div class="focus-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16.5a4.5 4.5 0 0 0-1.5-8.7A6.5 6.5 0 0 0 6 8.5 4.5 4.5 0 0 0 6.5 17H8m4-6v10m-3-7 3-3 3 3m-6 4 3 3 3-3"/></svg>
+        <div class="focus-list">
+          <article class="focus-item">
+            <div aria-hidden="true" class="focus-icon">
+              <svg
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.6"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 4a3 3 0 0 0-5.8 1A4 4 0 0 0 4 12a4 4 0 0 0 2.2 6A3 3 0 0 0 12 19V4Zm0 0a3 3 0 0 1 5.8 1A4 4 0 0 1 20 12a4 4 0 0 1-2.2 6A3 3 0 0 1 12 19M7 8c0 2 1 3 3 3m7-3c0 2-1 3-3 3M7 16h3m4 0h3"
+                ></path>
+              </svg>
+            </div>
+            <h3>AI &amp; Data Science</h3>
+            <p>
+              I develop intelligent solutions using machine learning, deep learning, computer vision, predictive
+              analytics, and explainable AI.
+            </p>
+          </article>
+          <article class="focus-item">
+            <div aria-hidden="true" class="focus-icon">
+              <svg
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.6"
+                viewBox="0 0 24 24"
+              >
+                <path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"></path>
+              </svg>
+            </div>
+            <h3>Full-Stack Development</h3>
+            <p>
+              I build responsive web applications, scalable backend services, REST APIs, and database-driven
+              systems using modern technologies.
+            </p>
+          </article>
+          <article class="focus-item">
+            <div aria-hidden="true" class="focus-icon">
+              <svg
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.6"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M20 16.5a4.5 4.5 0 0 0-1.5-8.7A6.5 6.5 0 0 0 6 8.5 4.5 4.5 0 0 0 6.5 17H8m4-6v10m-3-7 3-3 3 3m-6 4 3 3 3-3"
+                ></path>
+              </svg>
+            </div>
+            <h3>Cloud &amp; DevOps</h3>
+            <p>
+              I work with cloud platforms, containerization, CI/CD pipelines, and application deployment to support
+              reliable software delivery.
+            </p>
+          </article>
+          <article class="focus-item">
+            <div aria-hidden="true" class="focus-icon">
+              <svg
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.6"
+                viewBox="0 0 24 24"
+              >
+                <path d="M12 3 4 6v5c0 5 3.4 8.3 8 10 4.6-1.7 8-5 8-10V6l-8-3Z"></path>
+                <path d="m8.5 12 2.5 2.5 4.5-5"></path>
+              </svg>
+            </div>
+            <h3>Software Quality Assurance</h3>
+            <p>
+              I focus on software reliability, code reviews, API testing, defect identification, and improving code
+              quality and maintainability.
+            </p>
+          </article>
         </div>
-        <h3>Cloud &amp; DevOps</h3>
-        <p>I work with cloud platforms, containerization, CI/CD pipelines, and application deployment to support reliable software delivery.</p>
-      </article>
-      <article class="focus-item">
-        <div class="focus-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v5c0 5 3.4 8.3 8 10 4.6-1.7 8-5 8-10V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+      </section>
+      <section class="section warm" id="skills">
+        <div class="wrap">
+          <div class="section-heading">
+            <span class="kicker">Skills</span>
+            <h2>Tools I work with.</h2>
+          </div>
+          <div class="skills-grid">
+            <article class="skill-group">
+              <svg aria-hidden="true" class="illustration" viewBox="0 0 24 24">
+                <path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"></path>
+              </svg>
+              <h3>Programming</h3>
+              <div class="tags">
+                <span>Java</span><span>Python</span><span>JavaScript</span><span>R</span><span>C#</span
+                ><span>C++</span><span>Kotlin</span>
+              </div>
+            </article>
+            <article class="skill-group">
+              <svg aria-hidden="true" class="illustration" viewBox="0 0 24 24">
+                <path d="M16 10V4H2v14h9M2 8h14M5 6h.01M8 6h.01M14 10h8v12h-8zM17 19h2"></path>
+              </svg>
+              <h3>Web &amp; Mobile Development</h3>
+              <div class="tags">
+                <span>React</span><span>React Native</span><span>Spring Boot</span><span>Node.js</span
+                ><span>Express</span><span>Flask</span><span>Streamlit</span><span>R Shiny</span><span>HTML</span
+                ><span>CSS</span>
+              </div>
+            </article>
+            <article class="skill-group">
+              <svg aria-hidden="true" class="illustration" viewBox="0 0 24 24">
+                <path d="M3 6C3 1 21 1 21 6S3 11 3 6V18C3 23 21 23 21 18V6M3 12C3 17 21 17 21 12"></path>
+              </svg>
+              <h3>Databases</h3>
+              <div class="tags">
+                <span>MySQL</span><span>MongoDB</span><span>PostgreSQL</span><span>Data Modeling</span>
+              </div>
+            </article>
+            <article class="skill-group featured-skill">
+              <svg aria-hidden="true" class="illustration" viewBox="0 0 24 24">
+                <path
+                  d="M6 9V6l3-3h3v18H9l-3-3v-2L3 14v-4zM18 9V6l-3-3h-3v18h3l3-3v-2l3-2v-4zM6 9h2l1 2M18 9h-2l-1 2M6 16h2M18 16h-2"
+                ></path>
+              </svg>
+              <h3>AI &amp; Data Science</h3>
+              <div class="tags">
+                <span>Machine Learning</span><span>Deep Learning</span><span>Computer Vision</span><span>CNN</span
+                ><span>Transfer Learning</span><span>Fine-Tuning</span><span>Image Classification</span
+                ><span>Predictive Analytics</span><span>Statistical Analysis</span><span>EDA</span
+                ><span>Explainable AI (XAI)</span><span>Generative AI</span><span>NLP</span><span>TensorFlow</span
+                ><span>Keras</span><span>Grad-CAM</span><span>SHAP</span><span>Pandas</span><span>NumPy</span
+                ><span>Scikit-learn</span><span>ggplot2</span><span>Plotly</span>
+              </div>
+            </article>
+            <article class="skill-group">
+              <svg aria-hidden="true" class="illustration" viewBox="0 0 24 24">
+                <path d="M6 17a4.5 4.5 0 0 1-1-9 7 7 0 0 1 13.5 1A4 4 0 0 1 18 17M12 21V11m-4 4 4-4 4 4"></path>
+              </svg>
+              <h3>Cloud &amp; DevOps</h3>
+              <div class="tags">
+                <span>AWS</span><span>Docker</span><span>GitHub Actions</span><span>Netlify</span
+                ><span>Vercel</span><span>Streamlit Community Cloud</span><span>Posit Connect Cloud</span>
+              </div>
+            </article>
+            <article class="skill-group">
+              <svg aria-hidden="true" class="illustration" viewBox="0 0 24 24">
+                <path d="M12 2l9 4v6c0 5-6 9-9 10-3-1-9-5-9-10V6zM8 12l3 3 5-6"></path>
+              </svg>
+              <h3>Quality Assurance</h3>
+              <div class="tags">
+                <span>Code Review</span><span>Software Quality Management</span><span>API Testing</span>
+              </div>
+            </article>
+            <article class="skill-group">
+              <svg aria-hidden="true" class="illustration" viewBox="0 0 24 24">
+                <path d="M9 2h6v5H9zM2 17h6v5H2zM16 17h6v5h-6zM12 7v5m-7 5v-5h14v5"></path>
+              </svg>
+              <h3>Tools &amp; Architecture</h3>
+              <div class="tags">
+                <span>Git</span><span>GitHub</span><span>Postman</span><span>IntelliJ IDEA</span
+                ><span>VS Code</span><span>RStudio</span><span>Jupyter Notebook</span><span>Google Colab</span
+                ><span>REST APIs</span><span>Microservices</span><span>JWT</span>
+              </div>
+            </article>
+            <article class="skill-group" data-nontechnical="true">
+              <svg aria-hidden="true" class="illustration" viewBox="0 0 24 24">
+                <path
+                  d="M15 21v-2a6 6 0 0 0-12 0v2M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M17 4a4 4 0 0 1 0 7m1 3q4 1 4 7"
+                ></path>
+              </svg>
+              <h3>Personal Skills</h3>
+              <div class="tags">
+                <span>Teamwork</span><span>Communication</span><span>Critical Thinking</span
+                ><span>Problem-Solving</span>
+              </div>
+            </article>
+            <article class="skill-group" data-nontechnical="true">
+              <svg aria-hidden="true" class="illustration" viewBox="0 0 24 24">
+                <path d="M3 5h12M9 2v3M5 8q2 5 7 7M13 5q-1 8-10 12M12 21l5-12 5 12m-8-4h6"></path>
+              </svg>
+              <h3>Languages</h3>
+              <div class="tags">
+                <span>Sinhala – Native</span><span>English – Professional Working Proficiency</span>
+              </div>
+            </article>
+          </div>
         </div>
-        <h3>Software Quality Assurance</h3>
-        <p>I focus on software reliability, code reviews, API testing, defect identification, and improving code quality and maintainability.</p>
-      </article>
-    </div>
-  </div>
-</section>
-<section class="section project-section" id="projects">
-  <div class="container">
-    <div class="section-heading work-heading">
-      <span class="kicker">Featured work</span>
-      <h2>Projects I’ve <em>worked on.</em></h2>
-      <p>From AI-powered plant disease detection and energy analytics to full-stack and mobile applications, these are the projects I’ve built on my own and with classmates.</p>
-    </div>
-    <div class="filter-row" role="group" aria-label="Filter projects" hidden>
-      <button class="filter active" data-filter="all" aria-pressed="true">All projects <span>14</span></button>
-      <button class="filter" data-filter="ai" aria-pressed="false">AI &amp; Data</button>
-      <button class="filter" data-filter="fullstack" aria-pressed="false">Full-stack</button>
-      <button class="filter" data-filter="mobile" aria-pressed="false">Mobile &amp; Cloud</button>
-      <button class="filter" data-filter="qa" aria-pressed="false">QA</button>
-    </div>
-    <p id="filter-count" class="sr-only" aria-live="polite">Showing 6 featured projects.</p>
-    <div id="project-grid" class="project-grid"></div>
-    <div class="project-collection"><button id="project-collection-toggle" class="button secondary" type="button" aria-controls="project-grid" aria-expanded="false" hidden>View All Projects</button></div>
-    <noscript><p>Enable JavaScript to browse the projects, or visit my <a href="https://github.com/madhusanka77">GitHub profile</a>.</p></noscript>
-  </div>
-</section>
+      </section>
+      <section aria-labelledby="tech-title" class="tech-band" hidden="">
+        <h2 id="tech-title">Technologies I work with</h2>
+        <div aria-hidden="true" class="tech-marquee"><div class="tech-track"></div></div>
+        <ul class="tech-pills" hidden="" id="tech-pills"></ul>
+        <button aria-controls="tech-pills" aria-expanded="false" class="tech-toggle" hidden="" type="button">
+          See all skills
+        </button>
 
-<section class="section container" id="skills">
-  <div class="section-heading"><span class="kicker">Skills</span><h2>Tools I <em>work with.</em></h2><p></p></div>
-  <div class="skills-grid">
-    <article class="skill-group">
-      <h3>Programming</h3>
-      <div class="tags"><span>Java</span><span>Python</span><span>JavaScript</span><span>R</span><span>C#</span><span>C++</span><span>Kotlin</span></div>
-    </article>
-    <article class="skill-group">
-      <h3>Web &amp; Mobile Development</h3>
-      <div class="tags"><span>React</span><span>React Native</span><span>Spring Boot</span><span>Node.js</span><span>Express</span><span>Flask</span><span>Streamlit</span><span>R Shiny</span><span>HTML</span><span>CSS</span></div>
-    </article>
-    <article class="skill-group featured-skill">
-      <h3>AI &amp; Data Science</h3>
-      <div class="tags"><span>Machine Learning</span><span>Deep Learning</span><span>Computer Vision</span><span>CNN</span><span>Transfer Learning</span><span>Fine-Tuning</span><span>Image Classification</span><span>Predictive Analytics</span><span>Statistical Analysis</span><span>EDA</span><span>Explainable AI (XAI)</span><span>Generative AI</span><span>NLP</span><span>TensorFlow</span><span>Keras</span><span>Grad-CAM</span><span>SHAP</span><span>Pandas</span><span>NumPy</span><span>Scikit-learn</span><span>ggplot2</span><span>Plotly</span></div>
-    </article>
-    <article class="skill-group">
-      <h3>Databases</h3>
-      <div class="tags"><span>MySQL</span><span>MongoDB</span><span>PostgreSQL</span><span>Data Modeling</span></div>
-    </article>
-    <article class="skill-group">
-      <h3>Cloud &amp; DevOps</h3>
-      <div class="tags"><span>AWS</span><span>Docker</span><span>GitHub Actions</span><span>Netlify</span><span>Vercel</span><span>Streamlit Community Cloud</span><span>Posit Connect Cloud</span></div>
-    </article>
-    <article class="skill-group">
-      <h3>Quality Assurance</h3>
-      <div class="tags"><span>Code Review</span><span>Software Quality Management</span><span>API Testing</span></div>
-    </article>
-    <article class="skill-group">
-      <h3>Tools &amp; Architecture</h3>
-      <div class="tags"><span>Git</span><span>GitHub</span><span>Postman</span><span>IntelliJ IDEA</span><span>VS Code</span><span>RStudio</span><span>Jupyter Notebook</span><span>Google Colab</span><span>REST APIs</span><span>Microservices</span><span>JWT</span></div>
-    </article>
-    <article class="skill-group" data-nontechnical="true">
-      <h3>Personal Skills</h3>
-      <div class="tags"><span>Teamwork</span><span>Communication</span><span>Critical Thinking</span><span>Problem-Solving</span></div>
-    </article>
-    <article class="skill-group" data-nontechnical="true">
-      <h3>Languages</h3>
-      <div class="tags"><span>Sinhala – Native</span><span>English – Professional Working Proficiency</span></div>
-    </article>
-  </div>
-</section>
-
-<section class="section journey-section" id="journey">
-  <div class="container">
-    <div class="section-heading"><span class="kicker">Background</span><h2>Education &amp; <em>certifications.</em></h2><p></p></div>
-    <div class="journey-layout">
-      <div>
-        <h3 class="sub-heading">Education</h3>
-        <div class="timeline">
-          <article><span class="timeline-dot"></span><div class="timeline-date">2024 – Present · Third year</div><h3>BSc (Hons) in Information Technology</h3><p>Sri Lanka Institute of Information Technology (SLIIT)</p><small>Specializing in Information Technology</small></article>
-          <article><span class="timeline-dot"></span><div class="timeline-date">February 2024</div><h3>Diploma in Business IT</h3><p>Siksil Institute of Business &amp; Technology (SIBT)</p></article>
-          <article><span class="timeline-dot"></span><div class="timeline-date">2022</div><h3>G.C.E. Advanced Level · Commerce</h3><p>Accounting – B · Economics – B · Business Studies – C</p></article>
-          <article><span class="timeline-dot"></span><div class="timeline-date">2019</div><h3>G.C.E. Ordinary Level Examination</h3></article>
+        <button aria-label="Pause scrolling" class="pause" title="Pause scrolling" type="button">Ⅱ</button>
+      </section>
+      <section class="section warm" id="journey">
+        <div class="wrap">
+          <div class="section-heading">
+            <span class="kicker">Background</span>
+            <h2>Education &amp; certifications.</h2>
+          </div>
+          <h3 class="sub-heading">Education</h3>
+          <div class="timeline">
+            <article>
+              <span class="timeline-dot"></span>
+              <div class="timeline-date">2024 – Present · Third year</div>
+              <h3>BSc (Hons) in Information Technology</h3>
+              <p>Sri Lanka Institute of Information Technology (SLIIT)</p>
+              <small>Specializing in Information Technology</small>
+            </article>
+            <article>
+              <span class="timeline-dot"></span>
+              <div class="timeline-date">February 2024</div>
+              <h3>Diploma in Business IT</h3>
+              <p>Siksil Institute of Business &amp; Technology (SIBT)</p>
+            </article>
+            <article>
+              <span class="timeline-dot"></span>
+              <div class="timeline-date">2022</div>
+              <h3>G.C.E. Advanced Level · Commerce</h3>
+              <p>Accounting – B · Economics – B · Business Studies – C</p>
+            </article>
+            <article>
+              <span class="timeline-dot"></span>
+              <div class="timeline-date">2019</div>
+              <h3>G.C.E. Ordinary Level Examination</h3>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="projects" aria-label="Projects">
+        <div class="wrap">
+          <div class="section-heading work-heading">
+            <span class="kicker">Featured work</span>
+            <h2>Projects I’ve worked on.</h2>
+            <p>
+              From AI-powered plant disease detection and energy analytics to full-stack and mobile applications,
+              these are the projects I’ve built on my own and with classmates.
+            </p>
+          </div>
+          <div aria-label="Filter projects" class="filter-row" hidden="" role="group">
+            <button aria-pressed="true" class="filter" data-filter="all">All projects <span>14</span></button>
+            <button aria-pressed="false" class="filter" data-filter="ai">AI &amp; Data</button>
+            <button aria-pressed="false" class="filter" data-filter="fullstack">Full-stack</button>
+            <button aria-pressed="false" class="filter" data-filter="mobile">Mobile &amp; Cloud</button>
+            <button aria-pressed="false" class="filter" data-filter="qa">QA</button>
+          </div>
+          <p id="filter-count" class="sr-only" aria-live="polite"></p>
+          <div class="gallery">
+            <div class="viewport">
+              <div id="project-grid">
+                <article class="project-card" id="project-oceanlens" data-categories="ai fullstack">
+                  <div class="cover">
+                    <img
+                      src="assets/projects/oceanlens.webp"
+                      alt="OceanLens — Ocean Activity Intelligence Platform"
+                      width="800"
+                      height="450"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="project-body">
+                    <h3>OceanLens</h3>
+                    <p class="summary">
+                      I built an ocean activity intelligence platform focused on Sri Lanka, combining fishing
+                      activity exploration, marine environmental analytics, interactive maps and machine learning
+                      tools.
+                    </p>
+                    <div class="project-detail">
+                      <p class="meta">Individual project · Dec 2026</p>
+                      <h4 class="subtitle">Ocean Activity Intelligence Platform</h4>
+                      <p class="role">
+                        Geospatial analytics, machine learning, full-stack engineering &amp; DevOps
+                      </p>
+                      <h4>Technical highlights</h4>
+                      <ul>
+                        <li>
+                          Developed interactive geospatial dashboards for exploring fishing activity and marine
+                          environmental conditions around Sri Lanka.
+                        </li>
+                        <li>
+                          Integrated historical analytics, marine weather exploration, machine learning experiments
+                          and optimization tools.
+                        </li>
+                        <li>
+                          Built a React and TypeScript frontend with a Python backend, PostgreSQL, Docker Compose
+                          and automated GitHub Actions workflows.
+                        </li>
+                        <li>
+                          Published a Vercel showcase and a GitHub repository. The full local stack provides
+                          backend and database functionality.
+                        </li>
+                      </ul>
+                      <h4>Technology stack</h4>
+                    </div>
+                    <div class="tags">
+                      <span>Python</span><span>React</span><span>TypeScript</span><span>FastAPI</span
+                      ><span>PostgreSQL</span><span>Machine Learning</span><span>Geospatial Analytics</span
+                      ><span>Docker</span><span>GitHub Actions</span><span>Vercel</span>
+                    </div>
+                    <button
+                      class="details"
+                      hidden
+                      type="button"
+                      aria-haspopup="dialog"
+                      aria-label="Project details for OceanLens"
+                    >
+                      View details <span aria-hidden="true">→</span>
+                    </button>
+                    <div class="project-links">
+                      <a
+                        href="https://ocean-lens-platform.vercel.app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="OceanLens — Open live app"
+                        >Open live app
+                        <svg
+                          aria-hidden="true"
+                          width="13"
+                          height="13"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                        >
+                          <path d="M3 13 13 3M4 3h9v9" /></svg></a
+                      ><a
+                        href="https://github.com/madhusanka77/OceanLens-Platform"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="OceanLens — View GitHub repository"
+                        >View GitHub repository
+                        <svg
+                          aria-hidden="true"
+                          width="13"
+                          height="13"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                        >
+                          <path d="M3 13 13 3M4 3h9v9" /></svg
+                      ></a>
+                    </div>
+                  </div>
+                </article>
+                <article class="project-card" id="project-ipo-lens" data-categories="ai fullstack">
+                  <div class="cover">
+                    <img
+                      src="assets/projects/ipo-lens.webp"
+                      alt="IPO Lens — AI-Powered IPO Analytics &amp; Research Platform"
+                      width="800"
+                      height="450"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="project-body">
+                    <h3>IPO Lens</h3>
+                    <p class="summary">
+                      I built an interactive IPO research platform combining machine learning, explainable AI and
+                      market analytics. The public demo uses fictional data and precomputed model results for
+                      educational purposes.
+                    </p>
+                    <div class="project-detail">
+                      <p class="meta">Individual project · Dec 2026</p>
+                      <h4 class="subtitle">AI-Powered IPO Analytics &amp; Research Platform</h4>
+                      <p class="role">Machine learning, explainable AI, full-stack engineering &amp; DevOps</p>
+                      <h4>Technical highlights</h4>
+                      <ul>
+                        <li>
+                          Compared Logistic Regression, Random Forest, XGBoost and an artificial neural network
+                          using chronological data splits and balanced accuracy for model selection.
+                        </li>
+                        <li>
+                          Implemented feature importance, permutation importance and individual Shapley
+                          explanations to interpret model classifications.
+                        </li>
+                        <li>
+                          Built a six-page React dashboard, FastAPI REST API and PostgreSQL database, with Docker
+                          Compose and automated GitHub Actions testing.
+                        </li>
+                        <li>
+                          Deployed a static Vercel showcase with 319 fictional IPO records, 64 precomputed
+                          classifications and 64 explanations. The live API and database run locally; this demo is
+                          not investment guidance.
+                        </li>
+                      </ul>
+                      <h4>Technology stack</h4>
+                    </div>
+                    <div class="tags">
+                      <span>Python</span><span>React</span><span>FastAPI</span><span>PostgreSQL</span
+                      ><span>Scikit-learn</span><span>Explainable AI</span><span>TensorFlow</span><span>Keras</span
+                      ><span>Random Forest</span><span>Docker</span><span>GitHub Actions</span><span>Vercel</span>
+                    </div>
+                    <button
+                      class="details"
+                      hidden
+                      type="button"
+                      aria-haspopup="dialog"
+                      aria-label="Project details for IPO Lens"
+                    >
+                      View details <span aria-hidden="true">→</span>
+                    </button>
+                    <div class="project-links">
+                      <a
+                        href="https://ipo-lens-demo-lr9t.vercel.app/#/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="IPO Lens — Open live app"
+                        >Open live app
+                        <svg
+                          aria-hidden="true"
+                          width="13"
+                          height="13"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                        >
+                          <path d="M3 13 13 3M4 3h9v9" /></svg
+                      ></a>
+                    </div>
+                  </div>
+                </article>
+                <article class="project-card" id="project-deployx" data-categories="fullstack mobile">
+                  <div class="cover">
+                    <img
+                      src="assets/projects/deployx.webp"
+                      alt="DeployX — Automated Cloud Deployment &amp; CI/CD Platform"
+                      width="800"
+                      height="450"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="project-body">
+                    <h3>DeployX</h3>
+                    <p class="summary">
+                      I built a cloud deployment workspace that connects GitHub repositories, runs Docker-based
+                      builds, validates CI/CD pipelines with Jenkins and publishes static websites to Cloudflare
+                      Pages.
+                    </p>
+                    <div class="project-detail">
+                      <p class="meta">Individual project · Nov 2026</p>
+                      <h4 class="subtitle">Automated Cloud Deployment &amp; CI/CD Platform</h4>
+                      <p class="role">Full-stack engineering, cloud deployment &amp; DevOps automation</p>
+                      <h4>Technical highlights</h4>
+                      <ul>
+                        <li>
+                          Developed a React and Express workspace with GitHub authentication, repository import,
+                          project configuration and PostgreSQL-backed deployment history.
+                        </li>
+                        <li>
+                          Implemented Docker-based builds for trusted static and React/Vite projects, GitHub
+                          webhook-triggered automation and Jenkins validation before automated publishing to
+                          Cloudflare Pages.
+                        </li>
+                        <li>
+                          Added verified production version rollback, build and publication logs, deployment
+                          analytics and backend performance monitoring.
+                        </li>
+                        <li>
+                          Released v1.0.0 on GitHub and hosted a read-only public showcase on Cloudflare Pages. The
+                          functional backend and build workers run locally; showcase metrics are sample data.
+                        </li>
+                      </ul>
+                      <h4>Technology stack</h4>
+                    </div>
+                    <div class="tags">
+                      <span>React</span><span>Node.js</span><span>PostgreSQL</span><span>Docker</span
+                      ><span>Jenkins</span><span>CI/CD</span><span>Express.js</span><span>GitHub API</span
+                      ><span>Cloudflare Pages</span><span>REST APIs</span><span>DevOps</span><span>Webhooks</span>
+                    </div>
+                    <button
+                      class="details"
+                      hidden
+                      type="button"
+                      aria-haspopup="dialog"
+                      aria-label="Project details for DeployX"
+                    >
+                      View details <span aria-hidden="true">→</span>
+                    </button>
+                    <div class="project-links">
+                      <a
+                        href="https://deployx-showcase.pages.dev/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="DeployX — Open live app"
+                        >Open live app
+                        <svg
+                          aria-hidden="true"
+                          width="13"
+                          height="13"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                        >
+                          <path d="M3 13 13 3M4 3h9v9" /></svg></a
+                      ><a
+                        href="https://github.com/madhusanka77/DeployX"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="DeployX — View GitHub repository"
+                        >View GitHub repository
+                        <svg
+                          aria-hidden="true"
+                          width="13"
+                          height="13"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                        >
+                          <path d="M3 13 13 3M4 3h9v9" /></svg
+                      ></a>
+                    </div>
+                  </div>
+                </article>
+                <article class="project-card" id="project-agrovision" data-categories="ai">
+                  <div class="cover">
+                    <img
+                      src="assets/projects/agrovision.webp"
+                      alt="AgroVision AI — Intelligent Plant Disease Detection &amp; Explainable AI"
+                      width="800"
+                      height="450"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="project-body">
+                    <h3>AgroVision AI</h3>
+                    <p class="summary">
+                      I built a deep learning dashboard that classifies plant leaf diseases, explains predictions
+                      with Grad-CAM, and provides crop management guidance and downloadable PDF reports.
+                    </p>
+                    <div class="project-detail">
+                      <p class="meta">Individual project · Nov 2026</p>
+                      <h4 class="subtitle">Intelligent Plant Disease Detection &amp; Explainable AI</h4>
+                      <p class="role">
+                        Deep learning, computer vision, explainable AI &amp; dashboard development
+                      </p>
+                      <h4>Technical highlights</h4>
+                      <ul>
+                        <li>
+                          Prepared a 4,652-image PlantVillage subset covering 10 healthy and disease classes across
+                          tomato, potato and bell pepper, with data augmentation, class weighting and leaf-group
+                          leakage checks.
+                        </li>
+                        <li>
+                          Trained and fine-tuned MobileNetV2 and EfficientNetB0 using transfer learning. Selected
+                          EfficientNetB0 based on validation loss; it achieved 91.80% accuracy and 91.89% macro
+                          F1-score on 707 held-out test images.
+                        </li>
+                        <li>
+                          Implemented Grad-CAM heatmaps, class probability analysis, model comparison charts and
+                          confusion matrices to help interpret predictions.
+                        </li>
+                        <li>
+                          Built and deployed a Streamlit application with a disease library, treatment and
+                          prevention guidance, and downloadable PDF analysis reports. Real-world field-image
+                          performance requires further validation.
+                        </li>
+                      </ul>
+                      <h4>Technology stack</h4>
+                    </div>
+                    <div class="tags">
+                      <span>Python</span><span>TensorFlow</span><span>Keras</span><span>Computer Vision</span
+                      ><span>Deep Learning</span><span>Grad-CAM</span><span>EfficientNetB0</span
+                      ><span>MobileNetV2</span><span>Transfer Learning</span><span>Streamlit</span
+                      ><span>Plotly</span><span>ReportLab</span>
+                    </div>
+                    <button
+                      class="details"
+                      hidden
+                      type="button"
+                      aria-haspopup="dialog"
+                      aria-label="Project details for AgroVision AI"
+                    >
+                      View details <span aria-hidden="true">→</span>
+                    </button>
+                    <div class="project-links">
+                      <a
+                        href="https://agrovision-ai-7.streamlit.app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="AgroVision AI — Open live app"
+                        >Open live app
+                        <svg
+                          aria-hidden="true"
+                          width="13"
+                          height="13"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                        >
+                          <path d="M3 13 13 3M4 3h9v9" /></svg></a
+                      ><a
+                        href="https://github.com/madhusanka77/AgroVision-AI"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="AgroVision AI — View GitHub repository"
+                        >View GitHub repository
+                        <svg
+                          aria-hidden="true"
+                          width="13"
+                          height="13"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                        >
+                          <path d="M3 13 13 3M4 3h9v9" /></svg
+                      ></a>
+                    </div>
+                  </div>
+                </article>
+                <article class="project-card" id="project-energywise" data-categories="ai">
+                  <div class="cover">
+                    <img
+                      src="assets/projects/energywise.webp"
+                      alt="EnergyWise AI — Intelligent Building Energy Analytics &amp; Optimization System"
+                      width="800"
+                      height="450"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="project-body">
+                    <h3>EnergyWise AI</h3>
+                    <p class="summary">
+                      I built an R Shiny dashboard to predict how much heating and cooling a building needs. Users
+                      can change design inputs, compare the predictions and rank building designs.
+                    </p>
+                    <div class="project-detail">
+                      <p class="meta">Individual project · 2026</p>
+                      <h4 class="subtitle">Intelligent Building Energy Analytics &amp; Optimization System</h4>
+                      <p class="role">Energy analytics, regression modeling and dashboard development</p>
+                      <h4>Technical highlights</h4>
+                      <ul>
+                        <li>
+                          Built a machine learning pipeline using 768 simulated building configurations to predict
+                          heating and cooling loads.
+                        </li>
+                        <li>
+                          Explored relationships between design features and energy loads using hypothesis tests,
+                          ANOVA, correlation analysis and principal component analysis (PCA).
+                        </li>
+                        <li>
+                          Trained and evaluated 12 models across six regression algorithms using grouped
+                          cross-validation and hyperparameter tuning.
+                        </li>
+                        <li>
+                          Deployed a dashboard on Posit Connect Cloud with 21 visualizations, model explanations,
+                          what-if simulations, bulk predictions and weighted design rankings.
+                        </li>
+                      </ul>
+                      <h4>Technology stack</h4>
+                    </div>
+                    <div class="tags">
+                      <span>R</span><span>Shiny</span><span>ggplot2</span><span>Plotly</span
+                      ><span>Random Forest</span><span>XGBoost</span><span>dplyr</span><span>glmnet</span
+                      ><span>PCA</span>
+                    </div>
+                    <button
+                      class="details"
+                      hidden
+                      type="button"
+                      aria-haspopup="dialog"
+                      aria-label="Project details for EnergyWise AI"
+                    >
+                      View details <span aria-hidden="true">→</span>
+                    </button>
+                    <div class="project-links">
+                      <a
+                        href="https://01a21c4e-cd7a-35ee-4f51-074caae3c925.share.connect.posit.cloud/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="EnergyWise AI — Open live app"
+                        >Open live app
+                        <svg
+                          aria-hidden="true"
+                          width="13"
+                          height="13"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                        >
+                          <path d="M3 13 13 3M4 3h9v9" /></svg></a
+                      ><a
+                        href="https://github.com/madhusanka77/EnergyWise-AI"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="EnergyWise AI — View GitHub repository"
+                        >View GitHub repository
+                        <svg
+                          aria-hidden="true"
+                          width="13"
+                          height="13"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                        >
+                          <path d="M3 13 13 3M4 3h9v9" /></svg
+                      ></a>
+                    </div>
+                  </div>
+                </article>
+                <article class="project-card" id="project-cardiopredict" data-categories="ai">
+                  <div class="cover">
+                    <img
+                      src="assets/projects/CardioPredict AI Dashboard.png"
+                      alt="CardioPredict AI — Heart Disease Prediction System"
+                      width="800"
+                      height="450"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="project-body">
+                    <h3>CardioPredict AI</h3>
+                    <p class="summary">
+                      I built a Streamlit dashboard to explore heart disease predictions. It compares
+                      classification models and uses SHAP to show how individual features contribute to a
+                      prediction.
+                    </p>
+                    <div class="project-detail">
+                      <p class="meta">Individual project · 2026</p>
+                      <h4 class="subtitle">Heart Disease Prediction System</h4>
+                      <p class="role">Machine learning, model evaluation &amp; explainable AI</p>
+                      <h4>Technical highlights</h4>
+                      <ul>
+                        <li>
+                          Built an end-to-end pipeline for data preprocessing, feature engineering and feature
+                          selection.
+                        </li>
+                        <li>
+                          Compared Logistic Regression, Random Forest and SVM using stratified 5-fold
+                          cross-validation. Logistic Regression achieved 88.52% accuracy and 92.86% recall on the
+                          test set.
+                        </li>
+                        <li>
+                          Integrated SHAP to visualize global feature importance and explain individual
+                          predictions.
+                        </li>
+                        <li>
+                          Built an interactive prediction and model analytics dashboard and deployed it on
+                          Streamlit Community Cloud.
+                        </li>
+                      </ul>
+                      <h4>Technology stack</h4>
+                    </div>
+                    <div class="tags">
+                      <span>Python</span><span>Scikit-learn</span><span>SHAP</span><span>Streamlit</span
+                      ><span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>Seaborn</span>
+                    </div>
+                    <button
+                      class="details"
+                      hidden
+                      type="button"
+                      aria-haspopup="dialog"
+                      aria-label="Project details for CardioPredict AI"
+                    >
+                      View details <span aria-hidden="true">→</span>
+                    </button>
+                    <div class="project-links">
+                      <a
+                        href="https://cardiopredict-ai-777.streamlit.app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="CardioPredict AI — Open live app"
+                        >Open live app
+                        <svg
+                          aria-hidden="true"
+                          width="13"
+                          height="13"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                        >
+                          <path d="M3 13 13 3M4 3h9v9" /></svg></a
+                      ><a
+                        href="https://github.com/madhusanka77/CardioPredict-AI"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="CardioPredict AI — View GitHub repository"
+                        >View GitHub repository
+                        <svg
+                          aria-hidden="true"
+                          width="13"
+                          height="13"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                        >
+                          <path d="M3 13 13 3M4 3h9v9" /></svg
+                      ></a>
+                    </div>
+                  </div>
+                </article>
+                <article class="project-card" id="project-eliteauto" data-categories="ai fullstack">
+                  <div class="cover">
+                    <img
+                      src="assets/projects/eliteauto.webp"
+                      alt="EliteAuto — AI-powered dealership management"
+                      width="800"
+                      height="450"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="project-body">
+                    <h3>EliteAuto</h3>
+                    <p class="summary">
+                      I built a dealership app that estimates used-car prices from vehicle features. A Python
+                      service runs the Random Forest model and sends its estimate to the web app.
+                    </p>
+                    <div class="project-detail">
+                      <p class="meta">Individual project · 2026</p>
+                      <h4 class="subtitle">AI-powered dealership management</h4>
+                      <p class="role">AI, machine learning &amp; full-stack development</p>
+                      <h4>Technical highlights</h4>
+                      <ul>
+                        <li>
+                          Developed and integrated a Random Forest regression model with Python, Pandas and
+                          Scikit-learn to estimate vehicle market prices from vehicle attributes.
+                        </li>
+                        <li>
+                          Built a dedicated Flask AI microservice for model inference and Gemini-powered
+                          negotiation, intent analysis and lead scoring.
+                        </li>
+                        <li>
+                          Extracted structured vehicle information from unstructured advertisements; implemented
+                          inventory valuation analytics and PDF brochure generation.
+                        </li>
+                      </ul>
+                      <h4>Technology stack</h4>
+                    </div>
+                    <div class="tags">
+                      <span>Python</span><span>Scikit-learn</span><span>Pandas</span><span>Flask</span
+                      ><span>Gemini 2.5 Flash</span><span>Java</span><span>Spring Boot</span><span>React</span
+                      ><span>MySQL</span><span>ReportLab</span>
+                    </div>
+                    <button
+                      class="details"
+                      hidden
+                      type="button"
+                      aria-haspopup="dialog"
+                      aria-label="Project details for EliteAuto"
+                    >
+                      View details <span aria-hidden="true">→</span>
+                    </button>
+                    <div class="project-links">
+                      <a
+                        href="https://github.com/madhusanka77/EliteAuto-AI-System"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="EliteAuto — View source"
+                        >View source
+                        <svg
+                          aria-hidden="true"
+                          width="13"
+                          height="13"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                        >
+                          <path d="M3 13 13 3M4 3h9v9" /></svg
+                      ></a>
+                    </div>
+                  </div>
+                </article>
+                <article class="project-card" id="project-medisafe" data-categories="ai fullstack">
+                  <div class="cover">
+                    <img
+                      src="assets/projects/medisafe.webp"
+                      alt="MediSafe AI — AI pharmacy &amp; clinical assistant"
+                      width="800"
+                      height="450"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="project-body">
+                    <h3>MediSafe AI</h3>
+                    <p class="summary">
+                      I built a chatbot that answers questions in Sinhala and English. It supports voice input and
+                      lets users ask questions about an uploaded PDF.
+                    </p>
+                    <div class="project-detail">
+                      <p class="meta">Individual project · Nov 2026</p>
+                      <h4 class="subtitle">AI pharmacy &amp; clinical assistant</h4>
+                      <p class="role">Generative AI &amp; document processing</p>
+                      <h4>Technical highlights</h4>
+                      <ul>
+                        <li>
+                          Integrated the Google Gemini large language model with a React and Spring Boot
+                          application.
+                        </li>
+                        <li>
+                          Implemented English and Sinhala natural language conversations, voice-based input, and
+                          AI-assisted PDF report analysis.
+                        </li>
+                        <li>Created exportable conversation records for structured information management.</li>
+                      </ul>
+                      <h4>Technology stack</h4>
+                    </div>
+                    <div class="tags">
+                      <span>Java</span><span>Spring Boot</span><span>React</span><span>Gemini API</span
+                      ><span>REST APIs</span><span>NLP</span><span>Generative AI</span>
+                    </div>
+                    <button
+                      class="details"
+                      hidden
+                      type="button"
+                      aria-haspopup="dialog"
+                      aria-label="Project details for MediSafe AI"
+                    >
+                      View details <span aria-hidden="true">→</span>
+                    </button>
+                    <div class="project-links">
+                      <a
+                        href="https://github.com/madhusanka77/medisafe-ai-chatbot"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="MediSafe AI — View source"
+                        >View source
+                        <svg
+                          aria-hidden="true"
+                          width="13"
+                          height="13"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                        >
+                          <path d="M3 13 13 3M4 3h9v9" /></svg
+                      ></a>
+                    </div>
+                  </div>
+                </article>
+                <article class="project-card" id="project-ridelink" data-categories="fullstack">
+                  <div class="cover">
+                    <img
+                      src="assets/projects/ridelink.webp"
+                      alt="RideLink — Microservices ride-sharing system"
+                      width="800"
+                      height="450"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="project-body">
+                    <h3>RideLink</h3>
+                    <p class="summary">
+                      I built the account service for our ride-sharing project. It handles registration, sign-in
+                      and role-based access for the other services.
+                    </p>
+                    <div class="project-detail">
+                      <p class="meta">Group project · 4 members · 2026</p>
+                      <h4 class="subtitle">Microservices ride-sharing system</h4>
+                      <p class="role">My contribution: Account Service</p>
+                      <h4>Technical highlights</h4>
+                      <ul>
+                        <li>
+                          Developed the Account Service microservice for registration, authentication and user
+                          account management.
+                        </li>
+                        <li>
+                          Implemented JWT-based authentication, role-based access control, REST APIs and MongoDB
+                          persistence.
+                        </li>
+                        <li>
+                          Worked with independent service boundaries and inter-service integration, using feature
+                          branches and pull requests.
+                        </li>
+                      </ul>
+                      <h4>Technology stack</h4>
+                    </div>
+                    <div class="tags">
+                      <span>Java 21</span><span>Spring Boot</span><span>Spring Security</span><span>MongoDB</span
+                      ><span>JWT</span><span>REST APIs</span><span>Swagger/OpenAPI</span><span>Git</span>
+                    </div>
+                    <button
+                      class="details"
+                      hidden
+                      type="button"
+                      aria-haspopup="dialog"
+                      aria-label="Project details for RideLink"
+                    >
+                      View details <span aria-hidden="true">→</span>
+                    </button>
+                    <div class="project-links">
+                      <a
+                        href="https://github.com/SachithUdaKara65/AD-RIde-Link/tree/main/account-service"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="RideLink — View my module"
+                        >View my module
+                        <svg
+                          aria-hidden="true"
+                          width="13"
+                          height="13"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                        >
+                          <path d="M3 13 13 3M4 3h9v9" /></svg
+                      ></a>
+                    </div>
+                  </div>
+                </article>
+                <article class="project-card" id="project-gps" data-categories="mobile fullstack">
+                  <div class="cover">
+                    <img
+                      src="assets/projects/gps.webp"
+                      alt="Real-Time GPS Tracking — Cross-platform location tracking"
+                      width="800"
+                      height="450"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="project-body">
+                    <h3>Real-Time GPS Tracking</h3>
+                    <p class="summary">
+                      I built a GPS tracker for Android and the web. It shows live locations on a map and uses
+                      location updates to calculate distance, speed and arrival times.
+                    </p>
+                    <div class="project-detail">
+                      <p class="meta">Individual project · 2026</p>
+                      <h4 class="subtitle">Cross-platform location tracking</h4>
+                      <p class="role">Mobile development &amp; serverless cloud</p>
+                      <h4>Technical highlights</h4>
+                      <ul>
+                        <li>
+                          Built a shared Android and web application using React Native and Expo with interactive
+                          OpenStreetMap/Leaflet maps.
+                        </li>
+                        <li>
+                          Implemented GPS updates, geospatial speed, distance and ETA calculations, plus
+                          signal-loss detection.
+                        </li>
+                        <li>
+                          Integrated a serverless location-history backend using Netlify Functions and Blobs;
+                          deployed a web app and Android APK.
+                        </li>
+                      </ul>
+                      <h4>Technology stack</h4>
+                    </div>
+                    <div class="tags">
+                      <span>React Native</span><span>Expo</span><span>JavaScript</span><span>OpenStreetMap</span
+                      ><span>Leaflet</span><span>Netlify Functions</span><span>Netlify Blobs</span>
+                    </div>
+                    <button
+                      class="details"
+                      hidden
+                      type="button"
+                      aria-haspopup="dialog"
+                      aria-label="Project details for Real-Time GPS Tracking"
+                    >
+                      View details <span aria-hidden="true">→</span>
+                    </button>
+                    <div class="project-links">
+                      <a
+                        href="https://github.com/madhusanka77/bus-transit-tracker"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Real-Time GPS Tracking — View source"
+                        >View source
+                        <svg
+                          aria-hidden="true"
+                          width="13"
+                          height="13"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                        >
+                          <path d="M3 13 13 3M4 3h9v9" /></svg
+                      ></a>
+                    </div>
+                  </div>
+                </article>
+                <article class="project-card" id="project-lifedrop" data-categories="fullstack">
+                  <div class="cover">
+                    <img
+                      src="assets/projects/lifedrop.webp"
+                      alt="LifeDrop — Smart blood bank management"
+                      width="800"
+                      height="450"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="project-body">
+                    <h3>LifeDrop</h3>
+                    <p class="summary">
+                      I developed the blood inventory module for our blood bank system. The frontend is deployed on
+                      Vercel; login, registration and live inventory operations require the backend API to be
+                      deployed and connected.
+                    </p>
+                    <div class="project-detail">
+                      <p class="meta">Group project · Feb – Mar 2026</p>
+                      <h4 class="subtitle">Smart blood bank management</h4>
+                      <p class="role">My contribution: Blood Inventory Management</p>
+                      <h4>Technical highlights</h4>
+                      <ul>
+                        <li>
+                          Implemented stock monitoring, collection and expiry date tracking and low-stock alerts as
+                          part of the blood inventory module.
+                        </li>
+                        <li>Developed REST APIs and MySQL database integration for blood inventory operations.</li>
+                        <li>
+                          Collaborated with team members to integrate the inventory module into the overall
+                          application.
+                        </li>
+                        <li>
+                          Deployed the React frontend to Vercel. The current public deployment provides the
+                          frontend UI; backend-powered features are not yet connected to a production backend.
+                        </li>
+                      </ul>
+                      <h4>Technology stack</h4>
+                    </div>
+                    <div class="tags">
+                      <span>Java</span><span>Spring Boot</span><span>React</span><span>MySQL</span
+                      ><span>Spring Data JPA</span><span>REST APIs</span>
+                    </div>
+                    <button
+                      class="details"
+                      hidden
+                      type="button"
+                      aria-haspopup="dialog"
+                      aria-label="Project details for LifeDrop"
+                    >
+                      View details <span aria-hidden="true">→</span>
+                    </button>
+                    <div class="project-links">
+                      <a
+                        href="https://blood-bank-management-system-livid.vercel.app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="LifeDrop — Open live app"
+                        >Open live app
+                        <svg
+                          aria-hidden="true"
+                          width="13"
+                          height="13"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                        >
+                          <path d="M3 13 13 3M4 3h9v9" /></svg></a
+                      ><a
+                        href="https://github.com/madhusanka77/blood-bank-management-system"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="LifeDrop — View repository"
+                        >View repository
+                        <svg
+                          aria-hidden="true"
+                          width="13"
+                          height="13"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                        >
+                          <path d="M3 13 13 3M4 3h9v9" /></svg
+                      ></a>
+                    </div>
+                  </div>
+                </article>
+                <article class="project-card" id="project-assignment" data-categories="qa fullstack">
+                  <div class="cover">
+                    <img
+                      src="assets/projects/assignment.webp"
+                      alt="Assignment Service — Web application &amp; software quality"
+                      width="800"
+                      height="450"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="project-body">
+                    <h3>Assignment Service</h3>
+                    <p class="summary">
+                      A teammate and I worked on this assignment service. My role was quality management. I checked
+                      the frontend and backend code and discussed fixes with my teammate.
+                    </p>
+                    <div class="project-detail">
+                      <p class="meta">Team project · 2 members · Dec 2025 – Feb 2026</p>
+                      <h4 class="subtitle">Web application &amp; software quality</h4>
+                      <p class="role">My contribution: Quality Assurance &amp; Code Review</p>
+                      <h4>Technical highlights</h4>
+                      <ul>
+                        <li>
+                          Reviewed frontend and backend code to identify defects, maintainability issues and
+                          improvement opportunities.
+                        </li>
+                        <li>
+                          Collaborated with the developer to improve code quality and application reliability.
+                        </li>
+                        <li>
+                          Worked with a project stack including Spring Boot, React, PostgreSQL and cloud deployment
+                          technologies.
+                        </li>
+                      </ul>
+                      <h4>Technology stack</h4>
+                    </div>
+                    <div class="tags">
+                      <span>Code review</span><span>Software QA</span><span>Java</span><span>Spring Boot</span
+                      ><span>React</span><span>PostgreSQL</span><span>AWS EC2</span><span>Azure</span
+                      ><span>Oracle Cloud</span><span>Nginx</span><span>Vercel</span>
+                    </div>
+                    <button
+                      class="details"
+                      hidden
+                      type="button"
+                      aria-haspopup="dialog"
+                      aria-label="Project details for Assignment Service"
+                    >
+                      View details <span aria-hidden="true">→</span>
+                    </button>
+                    <div class="project-links">
+                      <a
+                        href="https://www.assignmentservice.net"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Assignment Service — Open live app"
+                        >Open live app
+                        <svg
+                          aria-hidden="true"
+                          width="13"
+                          height="13"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                        >
+                          <path d="M3 13 13 3M4 3h9v9" /></svg
+                      ></a>
+                    </div>
+                  </div>
+                </article>
+                <article class="project-card" id="project-orbit" data-categories="fullstack">
+                  <div class="cover">
+                    <img
+                      src="assets/projects/orbit.webp"
+                      alt="Orbit — Project management system"
+                      width="800"
+                      height="450"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="project-body">
+                    <h3>Orbit</h3>
+                    <p class="summary">
+                      I built a shared workspace for organizing projects and tasks. The dashboard calculates
+                      progress from task statuses so people can see what’s still open.
+                    </p>
+                    <div class="project-detail">
+                      <p class="meta">Individual project · Feb 2026</p>
+                      <h4 class="subtitle">Project management system</h4>
+                      <p class="role">Full-stack MERN development</p>
+                      <h4>Technical highlights</h4>
+                      <ul>
+                        <li>
+                          Developed a full-stack project and workspace management platform with RESTful APIs.
+                        </li>
+                        <li>
+                          Implemented JWT authentication, Bcrypt password hashing, automated email verification and
+                          role-based access.
+                        </li>
+                        <li>
+                          Built a dynamic task dashboard with project completion calculations, task statuses and a
+                          glassmorphism interface.
+                        </li>
+                      </ul>
+                      <h4>Technology stack</h4>
+                    </div>
+                    <div class="tags">
+                      <span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span
+                      ><span>Mongoose</span><span>JWT</span><span>Nodemailer</span><span>CSS</span>
+                    </div>
+                    <button
+                      class="details"
+                      hidden
+                      type="button"
+                      aria-haspopup="dialog"
+                      aria-label="Project details for Orbit"
+                    >
+                      View details <span aria-hidden="true">→</span>
+                    </button>
+                    <div class="project-links">
+                      <a
+                        href="https://orbit-project-management-system-eight.vercel.app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Orbit — Open live app"
+                        >Open live app
+                        <svg
+                          aria-hidden="true"
+                          width="13"
+                          height="13"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                        >
+                          <path d="M3 13 13 3M4 3h9v9" /></svg></a
+                      ><a
+                        href="https://github.com/madhusanka77/Orbit-Project-Management-System"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Orbit — View source"
+                        >View source
+                        <svg
+                          aria-hidden="true"
+                          width="13"
+                          height="13"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                        >
+                          <path d="M3 13 13 3M4 3h9v9" /></svg
+                      ></a>
+                    </div>
+                  </div>
+                </article>
+                <article class="project-card" id="project-smartcampus" data-categories="fullstack">
+                  <div class="cover">
+                    <img
+                      src="assets/projects/smartcampus.webp"
+                      alt="SmartCampus — Campus management system"
+                      width="800"
+                      height="450"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="project-body">
+                    <h3>SmartCampus</h3>
+                    <p class="summary">
+                      I built a campus app where students can download course materials and book lecture halls.
+                      Administrators have a separate dashboard to manage resources.
+                    </p>
+                    <div class="project-detail">
+                      <p class="meta">Individual project · 2025</p>
+                      <h4 class="subtitle">Campus management system</h4>
+                      <p class="role">Full-stack MERN development</p>
+                      <h4>Technical highlights</h4>
+                      <ul>
+                        <li>Built separate student and admin dashboards using the MERN stack.</li>
+                        <li>
+                          Implemented academic resource uploads, categorization and downloads, lecture hall booking
+                          and profile management.
+                        </li>
+                        <li>
+                          Integrated email verification, notifications, password hashing, JWT and role-based
+                          authentication.
+                        </li>
+                      </ul>
+                      <h4>Technology stack</h4>
+                    </div>
+                    <div class="tags">
+                      <span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span
+                      ><span>JavaScript</span><span>HTML</span><span>CSS</span><span>JWT</span><span>Bcrypt</span>
+                    </div>
+                    <button
+                      class="details"
+                      hidden
+                      type="button"
+                      aria-haspopup="dialog"
+                      aria-label="Project details for SmartCampus"
+                    >
+                      View details <span aria-hidden="true">→</span>
+                    </button>
+                    <div class="project-links">
+                      <a
+                        href="https://smart-campus-psi-two.vercel.app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="SmartCampus — Open live app"
+                        >Open live app
+                        <svg
+                          aria-hidden="true"
+                          width="13"
+                          height="13"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                        >
+                          <path d="M3 13 13 3M4 3h9v9" /></svg></a
+                      ><a
+                        href="https://github.com/madhusanka77/SmartCampus"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="SmartCampus — View source"
+                        >View source
+                        <svg
+                          aria-hidden="true"
+                          width="13"
+                          height="13"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                        >
+                          <path d="M3 13 13 3M4 3h9v9" /></svg
+                      ></a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+            <div class="controls" hidden>
+              <button class="prev" aria-label="Previous projects">←</button>
+              <div class="dots"></div>
+              <button class="next" aria-label="Next projects">→</button>
+            </div>
+          </div>
+          <div class="collection">
+            <button
+              aria-controls="project-grid"
+              aria-expanded="false"
+              class="button secondary"
+              hidden=""
+              id="project-collection-toggle"
+              type="button"
+            >
+              View All Projects
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="section warm" id="credentials">
+        <div class="wrap">
+          <div class="section-heading"><h2>Certifications</h2></div>
+          <div class="credentials">
+            <article class="credential">
+              <div class="credential-mark mongo">
+                <svg viewBox="0 0 40 40">
+                  <path
+                    d="M20 4c-4 8-10 13-10 22a10 10 0 0 0 9 10l1-9 1 9a10 10 0 0 0 9-10C30 17 24 12 20 4Z"
+                    fill="currentColor"
+                  ></path>
+                </svg>
+              </div>
+              <div>
+                <span class="credential-date">September 2026</span>
+                <h3>MongoDB Data Modeling Path</h3>
+                <p>MongoDB</p>
+                <a
+                  class="text-link"
+                  href="https://learn.mongodb.com/c/OhAPpoTZRxC-1FCZXqZQRw"
+                  target="_blank"
+                  rel="noopener"
+                  >View credential</a
+                >
+              </div>
+            </article>
+            <article class="credential">
+              <div class="credential-mark ai-mark">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 40 40">
+                  <path d="M20 5v30M5 20h30M9 9l22 22M31 9 9 31"></path>
+                  <circle cx="20" cy="20" r="9"></circle>
+                </svg>
+              </div>
+              <div>
+                <span class="credential-date">May 2023</span>
+                <h3>Digital Skills: Artificial Intelligence</h3>
+                <p>Accenture · FutureLearn</p>
+                <a
+                  class="text-link"
+                  href="https://www.futurelearn.com/certificates/3rd64ee"
+                  rel="noopener"
+                  target="_blank"
+                  >View credential</a
+                >
+              </div>
+            </article>
+            <article class="credential">
+              <div class="credential-mark ai-mark">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 40 40">
+                  <path d="M8 12h24M8 20h24M8 28h15"></path>
+                  <circle cx="29" cy="28" r="4"></circle>
+                </svg>
+              </div>
+              <div>
+                <span class="credential-date">Kaggle Learn</span>
+                <h3>Intermediate Machine Learning</h3>
+                <p>Kaggle</p>
+                <a
+                  class="text-link"
+                  href="https://www.kaggle.com/learn/certification/spathummadhusanka/intermediate-machine-learning"
+                  rel="noopener"
+                  target="_blank"
+                  >View credential</a
+                >
+              </div>
+            </article>
+            <article class="credential">
+              <div class="credential-mark ai-mark">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 40 40">
+                  <path d="M8 12h24M8 20h24M8 28h15"></path>
+                  <circle cx="29" cy="28" r="4"></circle>
+                </svg>
+              </div>
+              <div>
+                <span class="credential-date">November 2026</span>
+                <h3>Intro to Machine Learning</h3>
+                <p>Kaggle</p>
+                <a
+                  class="text-link"
+                  aria-label="View credential for Intro to Machine Learning on Kaggle"
+                  href="https://www.kaggle.com/learn/certification/spathummadhusanka/intro-to-machine-learning"
+                  rel="noopener"
+                  target="_blank"
+                  >View credential</a
+                >
+              </div>
+            </article>
+            <article class="credential">
+              <div class="credential-mark ai-mark">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 40 40">
+                  <path d="M8 12h24M8 20h24M8 28h15"></path>
+                  <circle cx="29" cy="28" r="4"></circle>
+                </svg>
+              </div>
+              <div>
+                <span class="credential-date">December 2026</span>
+                <h3>Feature Engineering</h3>
+                <p>Kaggle</p>
+                <a
+                  class="text-link"
+                  aria-label="View credential for Feature Engineering on Kaggle"
+                  href="https://www.kaggle.com/learn/certification/spathummadhusanka/feature-engineering"
+                  rel="noopener"
+                  target="_blank"
+                  >View credential</a
+                >
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section wrap" id="contact">
+        <div class="section-heading">
+          <span class="kicker">Get in touch</span>
+          <h2>Let's build something great.</h2>
+          <p>
+            Have a project or an internship in mind? Tell me a little about it. I’d love to hear what you’re
+            working on.
+          </p>
+        </div>
+        <div class="contact-layout">
+          <form
+            action="mailto:madhusanka.path@gmail.com"
+            aria-label="Contact Pathum"
+            class="contact-form"
+            enctype="text/plain"
+            id="contact-form"
+            method="post"
+          >
+            <label for="sender-name"
+              >Name<input
+                autocomplete="name"
+                id="sender-name"
+                maxlength="100"
+                name="name"
+                placeholder="Your name"
+                required=""
+            /></label>
+            <label for="sender-email"
+              >Email<input
+                autocomplete="email"
+                id="sender-email"
+                maxlength="180"
+                name="email"
+                placeholder="your@email.com"
+                required=""
+                type="email"
+            /></label>
+            <label for="message"
+              >Message<textarea
+                id="message"
+                maxlength="3000"
+                name="message"
+                placeholder="Your message…"
+                required=""
+                rows="5"
+              ></textarea>
+            </label>
+            <button class="button primary" type="submit">
+              Open email draft
+              <svg
+                aria-hidden="true"
+                class="icon"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                viewBox="0 0 24 24"
+              >
+                <path d="M3 11 21 3l-7 18-4-8-7-2Zm7 2L21 3"></path>
+              </svg>
+            </button>
+            <p aria-live="polite" class="form-note" id="form-note">
+              Review and send your message in your email app.
+            </p>
+          </form>
+          <div class="contact-sidebar">
+            <div class="contact-info">
+              <h3>Contact Information</h3>
+              <a class="contact-item" href="mailto:madhusanka.path@gmail.com"
+                ><span aria-hidden="true" class="contact-icon"
+                  ><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <rect height="14" rx="2" width="19" x="2.5" y="5"></rect>
+                    <path d="m3 6 9 7 9-7"></path></svg></span
+                ><span><small>Email</small><strong>madhusanka.path@gmail.com</strong></span></a
+              >
+              <a
+                class="contact-item"
+                href="https://www.linkedin.com/in/pathum-madhusanka-9b2264277/"
+                rel="noopener"
+                target="_blank"
+                ><span aria-hidden="true" class="contact-icon">in</span
+                ><span><small>LinkedIn</small><strong>Pathum Madhusanka</strong></span></a
+              >
+              <a class="contact-item" href="https://github.com/madhusanka77" rel="noopener" target="_blank"
+                ><span aria-hidden="true" class="contact-icon">&lt;/&gt;</span
+                ><span><small>GitHub</small><strong>madhusanka77</strong></span></a
+              >
+              <div class="contact-item">
+                <span aria-hidden="true" class="contact-icon"
+                  ><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"></path>
+                    <circle cx="12" cy="10" r="2.4"></circle></svg></span
+                ><span><small>Location</small><strong>Homagama, Sri Lanka</strong></span>
+              </div>
+              <button class="copy" hidden="" type="button">Copy email</button
+              ><span class="copy-status" role="status"></span>
+            </div>
+            <div class="contact-availability">
+              <h3><span aria-hidden="true" class="status-dot"></span>Currently available</h3>
+              <p>
+                I’m open to internships in software engineering, AI &amp; data science, full-stack development, QA,
+                or cloud computing.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="footer-main">
+          <div class="socials">
+            <span class="sr-only">Find me on</span
+            ><a aria-label="GitHub profile" href="https://github.com/madhusanka77" rel="noopener" target="_blank"
+              ><svg fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.25.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.15 1.72 1.15 1 1.72 2.64 1.23 3.28.94.1-.72.39-1.23.71-1.51-2.5-.29-5.13-1.25-5.13-5.57 0-1.23.44-2.24 1.15-3.03-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.09 1.16a10.7 10.7 0 0 1 5.62 0c2.15-1.46 3.09-1.16 3.09-1.16.61 1.55.23 2.7.11 2.98.71.79 1.15 1.8 1.15 3.03 0 4.33-2.63 5.28-5.14 5.56.4.35.76 1.04.76 2.1v3.1c0 .29.2.64.77.53A11.25 11.25 0 0 0 12 .75Z"
+                ></path></svg></a
+            ><a
+              aria-label="LinkedIn profile"
+              href="https://www.linkedin.com/in/pathum-madhusanka-9b2264277/"
+              rel="noopener"
+              target="_blank"
+              ><svg fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M20.3 2H3.7A1.7 1.7 0 0 0 2 3.7v16.6A1.7 1.7 0 0 0 3.7 22h16.6a1.7 1.7 0 0 0 1.7-1.7V3.7A1.7 1.7 0 0 0 20.3 2ZM8 19H5V9h3ZM6.5 7.7a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4ZM19 19h-3v-5.1c0-1.3-.5-2.2-1.7-2.2-1.3 0-2 1-2 2.2V19h-3V9h3v1.4a3.3 3.3 0 0 1 2.9-1.6c2.2 0 3.8 1.4 3.8 4.5Z"
+                ></path></svg></a
+            ><a aria-label="Email Pathum" href="mailto:madhusanka.path@gmail.com"
+              ><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect height="14" rx="2" width="18" x="3" y="5"></rect>
+                <path d="m4 6 8 7 8-7"></path></svg
+            ></a>
+          </div>
+          <div>
+            <a class="brand" href="#home" aria-label="Pathum Madhusanka, home">P<span>.</span>M</a>
+            <p>Pathum Madhusanka</p>
+          </div>
+          <a href="mailto:madhusanka.path@gmail.com">madhusanka.path@gmail.com</a>
+        </div>
+        <div class="copyright">
+          <p>© 2026 Pathum Madhusanka.</p>
+          <a class="text-link" href="#home">Back to top</a><span aria-hidden="true">↑</span>
         </div>
       </div>
-      <div class="credentials">
-        <h3 class="sub-heading">Certifications</h3>
-        <article class="credential"><div class="credential-mark mongo"><svg viewBox="0 0 40 40"><path d="M20 4c-4 8-10 13-10 22a10 10 0 0 0 9 10l1-9 1 9a10 10 0 0 0 9-10C30 17 24 12 20 4Z" fill="currentColor"/></svg></div><div><span class="credential-date">September 2026</span><h3>MongoDB Data Modeling Path</h3><p>MongoDB</p></div></article>
-        <article class="credential"><div class="credential-mark ai-mark"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 5v30M5 20h30M9 9l22 22M31 9 9 31"/><circle cx="20" cy="20" r="9"/></svg></div><div><span class="credential-date">May 2023</span><h3>Digital Skills: Artificial Intelligence</h3><p>Accenture · FutureLearn</p><a class="text-link" href="https://www.futurelearn.com/certificates/3rd64ee" target="_blank" rel="noopener">View credential</a></div></article>
-        <article class="credential"><div class="credential-mark ai-mark"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 12h24M8 20h24M8 28h15"/><circle cx="29" cy="28" r="4"/></svg></div><div><span class="credential-date">Kaggle Learn</span><h3>Intermediate Machine Learning</h3><p>Kaggle</p><a class="text-link" href="https://www.kaggle.com/learn/certification/spathummadhusanka/intermediate-machine-learning" target="_blank" rel="noopener">View credential</a></div></article>
+    </footer>
+    <dialog id="project-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-panel">
+        <button class="dialog-close" aria-label="Close project details" autofocus>×</button>
+        <div id="dialog-content"></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="section container" id="contact">
-  <div class="section-heading">
-    <span class="kicker">Get in touch</span>
-    <h2>Let's build <em>something great.</em></h2>
-    <p>Have a project or an internship in mind? Tell me a little about it. I’d love to hear what you’re working on.</p>
-  </div>
-  <div class="contact-layout">
-    <form class="contact-form" id="contact-form" aria-label="Contact Pathum">
-      <label for="sender-name">Name<input id="sender-name" name="name" autocomplete="name" placeholder="Your name" required maxlength="100"></label>
-      <label for="sender-email">Email<input type="email" id="sender-email" name="email" autocomplete="email" placeholder="your@email.com" required maxlength="180"></label>
-      <label for="message">Message<textarea id="message" name="message" rows="5" placeholder="Your message…" required maxlength="3000"></textarea></label>
-      <button class="button primary" type="submit">Open email draft <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 21 3l-7 18-4-8-7-2Zm7 2L21 3"/></svg></button>
-      <p class="form-note" id="form-note" aria-live="polite">Review and send your message in your email app.</p>
-    </form>
-    <div class="contact-sidebar">
-      <div class="contact-info">
-        <h3>Contact Information</h3>
-      <a class="contact-item" href="mailto:madhusanka.path@gmail.com"><span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></span><span><small>Email</small><strong>madhusanka.path@gmail.com</strong></span></a>
-      <a class="contact-item" href="https://www.linkedin.com/in/pathum-madhusanka-9b2264277/" target="_blank" rel="noopener"><span class="contact-icon" aria-hidden="true">in</span><span><small>LinkedIn</small><strong>Pathum Madhusanka</strong></span></a>
-      <a class="contact-item" href="https://github.com/madhusanka77" target="_blank" rel="noopener"><span class="contact-icon" aria-hidden="true">&lt;/&gt;</span><span><small>GitHub</small><strong>madhusanka77</strong></span></a>
-      <div class="contact-item"><span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg></span><span><small>Location</small><strong>Homagama, Sri Lanka</strong></span></div>
-      </div>
-      <div class="contact-availability">
-        <h3><span class="status-dot" aria-hidden="true"></span>Currently available</h3>
-        <p>I’m open to internships in software engineering, AI &amp; data science, full-stack development, QA, or cloud computing.</p>
-      </div>
-    </div>
-  </div>
-</section>
-</main>
-<footer class="footer"><div class="container footer-wrap"><a class="brand footer-brand" href="#home"><span class="brand-symbol">P<span>.</span>M</span><span>Pathum Madhusanka</span></a><p>© 2026 Pathum Madhusanka.</p><a href="#home" class="text-link">Back to top</a></div></footer>
-<dialog class="project-dialog" id="project-dialog"><div class="dialog-inner"><button class="dialog-close" aria-label="Close project details">×</button><div id="dialog-content"></div></div></dialog>
-</body>
+    </dialog>
+  </body>
 </html>

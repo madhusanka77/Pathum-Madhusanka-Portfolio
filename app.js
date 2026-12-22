@@ -1,439 +1,371 @@
 "use strict";
 
-// Animate the hero heading in both directions: type left → right, then erase right → left.
-function animateHeroHeading() {
-  const heading = document.getElementById("hero-heading");
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (!heading || reducedMotion.matches) return;
+const one = (selector, root = document) => root.querySelector(selector);
+const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
 
-  const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
-  const nodes = [];
-  while (walker.nextNode()) nodes.push(walker.currentNode);
-
-  const characters = [];
-  for (const node of nodes) {
-    const fragment = document.createDocumentFragment();
-    for (const letter of node.textContent) {
-      const char = document.createElement("span");
-      char.className = "typing-char is-untyped";
-      char.textContent = letter;
-      fragment.append(char);
-      characters.push(char);
-    }
-    node.replaceWith(fragment);
+function navigation() {
+  const header = one(".site-header"),
+    menu = one(".menu-toggle"),
+    nav = one("#navigation");
+  const links = all("a[href^='#']", nav);
+  const sections = links.map((link) => one(link.hash));
+  function setOpen(open) {
+    menu.setAttribute("aria-expanded", String(open));
+    menu.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    nav.classList.toggle("open", open);
   }
-
-  const typingSpeed = 120;
-  const deletingSpeed = 90;
-  const startDelay = 220;
-  const turnDelay = 700;
-  const restartDelay = 380;
-  let visibleCount = 0;
-  let direction = 1;
-
-  function clearCursor() {
-    characters.forEach(char => char.removeAttribute("data-typing-cursor"));
-  }
-
-  function showAllCharacters() {
-    characters.forEach(char => {
-      char.classList.remove("is-untyped");
-      char.removeAttribute("data-typing-cursor");
+  function update() {
+    let current = 0;
+    sections.forEach((section, i) => {
+      if (section.getBoundingClientRect().top <= header.offsetHeight + innerHeight * 0.23) current = i;
+    });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) current = links.length - 1;
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
     });
   }
-
-  function placeCursor() {
-    clearCursor();
-    if (!characters.length) return;
-
-    if (direction === 1) {
-      const target = characters[visibleCount] || characters[characters.length - 1];
-      target.setAttribute("data-typing-cursor", "start");
-      return;
+  menu.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+  nav.addEventListener("click", () => setOpen(false));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && nav.classList.contains("open")) {
+      setOpen(false);
+      menu.focus();
     }
-
-    if (visibleCount > 0) {
-      characters[visibleCount - 1].setAttribute("data-typing-cursor", "end");
-      return;
-    }
-
-    characters[0].setAttribute("data-typing-cursor", "start");
+  });
+  for (const type of ["pointerdown", "focusin"]) {
+    document.addEventListener(type, (event) => {
+      if (!header.contains(event.target)) setOpen(false);
+    });
   }
+  matchMedia("(max-width: 960px)").addEventListener("change", () => setOpen(false));
+  header.classList.add("interactive");
+  let queued = false;
+  function track() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      update();
+      queued = false;
+    });
+  }
+  addEventListener("scroll", track, { passive: true });
+  addEventListener("resize", track);
+  update();
+}
 
+// Keep the full accessible label and the space for both lines during deletion.
+function typeHeading() {
+  const heading = one("#hero-heading");
+  heading.innerHTML = heading.innerHTML.trim();
+  const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+  const nodes = [],
+    letters = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const node of nodes) {
+    const spans = Array.from(node.textContent, (letter) => {
+      const span = document.createElement("span");
+      span.className = "letter typed";
+      span.textContent = letter;
+      return span;
+    });
+    letters.push(...spans);
+    node.replaceWith(...spans);
+  }
+  let timer,
+    count = letters.length,
+    deleting = true;
   function step() {
-    if (reducedMotion.matches) {
-      showAllCharacters();
+    letters[count - 1]?.classList.remove("cursor");
+    if (deleting) letters[--count].classList.remove("typed");
+    else letters[count++].classList.add("typed");
+    letters[count - 1]?.classList.add("cursor");
+    if (count === 0 || count === letters.length) {
+      deleting = count > 0;
+      timer = setTimeout(step, deleting ? 2450 : 250);
+    } else timer = setTimeout(step, deleting ? 56 : 105);
+  }
+  function reset() {
+    clearTimeout(timer);
+    count = letters.length;
+    deleting = true;
+    letters.forEach((letter) => (letter.className = "letter typed"));
+    if (!motion.matches && !document.hidden) timer = setTimeout(step, 2450);
+  }
+  motion.addEventListener("change", reset);
+  document.addEventListener("visibilitychange", reset);
+  reset();
+}
+
+function technologyList() {
+  const band = one(".tech-band"),
+    pills = one("#tech-pills"),
+    toggle = one(".tech-toggle");
+  const strip = one(".tech-marquee"),
+    track = one(".tech-track"),
+    pause = one(".pause");
+  const row = document.createElement("div");
+  row.className = "tech-row";
+  function labels(selector, tag, parent) {
+    const names = new Set(all(selector).map((item) => item.textContent.trim()));
+    for (const name of names) {
+      const label = document.createElement(tag);
+      label.textContent = name;
+      parent.append(label);
+    }
+  }
+  labels("#skills .tags span", "li", pills);
+  labels("#skills .skill-group:not([data-nontechnical]) .tags span", "span", row);
+  track.append(row, row.cloneNode(true));
+  band.hidden = toggle.hidden = false;
+  function speed() {
+    if (row.offsetWidth) track.style.animationDuration = Math.max(156, row.offsetWidth / 34) + "s";
+  }
+  speed();
+  if ("ResizeObserver" in window) new ResizeObserver(speed).observe(row);
+  toggle.addEventListener("click", () => {
+    const expand = pills.hidden;
+    pills.hidden = !expand;
+    strip.hidden = pause.hidden = expand;
+    toggle.setAttribute("aria-expanded", String(expand));
+    toggle.textContent = expand ? "Show less" : "See all skills";
+    if (!expand) band.scrollIntoView({ block: "nearest" });
+  });
+  pause.addEventListener("click", () => {
+    const paused = track.style.animationPlayState !== "paused";
+    track.style.animationPlayState = paused ? "paused" : "running";
+    pause.textContent = paused ? "▶" : "Ⅱ";
+    pause.title = paused ? "Resume scrolling" : "Pause scrolling";
+    pause.setAttribute("aria-label", pause.title);
+  });
+}
+
+function projectGallery() {
+  const gallery = one(".gallery"),
+    grid = one("#project-grid"),
+    viewport = one(".viewport");
+  const cards = all(".project-card", grid),
+    dialog = one("#project-dialog");
+  if (typeof dialog.showModal !== "function") return;
+  const controls = one(".controls"),
+    dots = one(".dots");
+  const prev = one(".prev"),
+    next = one(".next"),
+    filters = all(".filter");
+  const toggle = one("#project-collection-toggle");
+  let expanded = false,
+    matches = [],
+    page = 0,
+    size = 1,
+    pages = 0;
+  let opener;
+  function showProject(card) {
+    const clone = (selector) => one(selector, card).cloneNode(true);
+    const title = document.createElement("h2");
+    title.id = "dialog-title";
+    title.textContent = one("h3", card).textContent;
+    const image = clone("img");
+    image.loading = "eager";
+    image.className = "dialog-image";
+    const detail = clone(".project-detail");
+    one("#dialog-content").replaceChildren(
+      one(".meta", detail),
+      title,
+      one(".subtitle", detail),
+      one(".role", detail),
+      image,
+      clone(".summary"),
+      ...all("h4:not(.subtitle), ul", detail),
+      clone(".tags"),
+      clone(".project-links"),
+    );
+    opener = one(".details", card);
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+  one(".dialog-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("close", () => opener?.focus({ preventScroll: true }));
+  for (const card of cards) {
+    one(".details", card).hidden = false;
+    one(".project-detail", card).hidden = true;
+  }
+  let swiped = false;
+  grid.addEventListener("dragstart", (event) => {
+    if (event.target.matches("img")) event.preventDefault();
+  });
+  grid.addEventListener("click", (event) => {
+    if (swiped) {
+      event.preventDefault();
       return;
     }
+    const trigger = event.target.closest(".details,.cover,h3");
+    if (trigger) showProject(trigger.closest(".project-card"));
+  });
+  // The final page may overlap the preceding page to avoid empty slots.
+  function go(index) {
+    page = Math.max(0, Math.min(pages - 1, index));
+    viewport.scrollLeft = 0;
+    const first = Math.max(0, Math.min(page * size, matches.length - size));
+    const stride = matches[0].getBoundingClientRect().width + parseFloat(getComputedStyle(grid).columnGap);
+    grid.style.transform = "translateX(" + -first * stride + "px)";
+    matches.forEach((card, i) => (card.inert = i < first || i >= first + size));
+    prev.setAttribute("aria-disabled", String(page === 0));
+    next.setAttribute("aria-disabled", String(page === pages - 1));
+    const start = Math.max(0, Math.min(page - 2, pages - 5));
+    all("button", dots).forEach((dot, i) => {
+      dot.hidden = i < start || i >= start + 5;
+      if (i === page) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
+    });
+    one("#filter-count").textContent =
+      "Showing projects " +
+      (first + 1) +
+      " to " +
+      Math.min(first + size, matches.length) +
+      " of " +
+      matches.length +
+      ".";
+  }
+  function layout(reset = false) {
+    const oldIndex = page * size;
+    size = Number(getComputedStyle(gallery).getPropertyValue("--shown"));
+    pages = Math.ceil(matches.length / size);
+    controls.hidden = pages <= 1;
+    dots.replaceChildren();
+    for (let i = 0; i < pages; i++) {
+      const dot = document.createElement("button");
+      dot.setAttribute("aria-label", "Show project page " + (i + 1) + " of " + pages);
+      dot.addEventListener("click", () => go(i));
+      dots.append(dot);
+    }
+    go(reset ? 0 : Math.floor(oldIndex / size));
+  }
+  function filter(category = "all") {
+    matches = cards.filter((card, i) => {
+      const selected = category === "all" || card.dataset.categories.split(" ").includes(category);
+      card.hidden = !selected || (!expanded && i >= 6);
+      return !card.hidden;
+    });
+    filters.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.filter === category)));
+    one(".filter-row").hidden = !expanded;
+    toggle.setAttribute("aria-expanded", String(expanded));
+    toggle.textContent = expanded ? "Back to Featured Projects" : "View All Projects";
+    layout(true);
+  }
+  gallery.classList.add("carousel");
+  gallery.setAttribute("role", "region");
+  gallery.setAttribute("aria-roledescription", "carousel");
+  gallery.setAttribute("aria-label", "Project gallery");
+  gallery.tabIndex = 0;
+  toggle.hidden = false;
+  toggle.addEventListener("click", () => {
+    expanded = !expanded;
+    filter();
+    (expanded ? filters[0] : gallery).focus({ preventScroll: true });
+    one("#projects").scrollIntoView();
+  });
+  filters.forEach((button) => button.addEventListener("click", () => filter(button.dataset.filter)));
+  prev.addEventListener("click", () => go(page - 1));
+  next.addEventListener("click", () => go(page + 1));
+  gallery.addEventListener("keydown", (event) => {
+    const target = { ArrowLeft: page - 1, ArrowRight: page + 1, Home: 0, End: pages - 1 }[event.key];
+    if (typeof target !== "number") return;
+    event.preventDefault();
+    const cardFocus = grid.contains(document.activeElement);
+    go(target);
+    if (cardFocus) one(".project-card:not([hidden]):not([inert]) .details", grid).focus({ preventScroll: true });
+    else if (dots.contains(event.target)) one("[aria-current]", dots).focus();
+  });
+  let start;
+  viewport.addEventListener("pointerdown", (event) => {
+    swiped = false;
+    if (event.isPrimary) start = { x: event.clientX, y: event.clientY };
+  });
+  viewport.addEventListener("pointercancel", () => (start = null));
+  viewport.addEventListener("pointerup", (event) => {
+    if (!start) return;
+    const dx = event.clientX - start.x,
+      dy = event.clientY - start.y;
+    start = null;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      swiped = true;
+      go(page + (dx < 0 ? 1 : -1));
+      setTimeout(() => (swiped = false), 350);
+    }
+  });
+  filter();
+  let width = viewport.clientWidth;
+  addEventListener("resize", () => {
+    if (viewport.clientWidth !== width) {
+      width = viewport.clientWidth;
+      layout();
+    }
+  });
+}
 
-    if (direction === 1) {
-      if (visibleCount < characters.length) {
-        characters[visibleCount].classList.remove("is-untyped");
-        visibleCount++;
-        placeCursor();
-        window.setTimeout(step, typingSpeed);
-        return;
+function contact() {
+  const form = one("#contact-form"),
+    copy = one(".copy");
+  const email = one(".contact-info a[href^='mailto:']").href.slice(7);
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const message = data.get("message") + "\n\nFrom: " + data.get("name") + "\nEmail: " + data.get("email");
+    one("#form-note").textContent = "Your email draft is ready to open. Review it and send from your email app.";
+    location.href =
+      "mailto:" +
+      email +
+      "?subject=" +
+      encodeURIComponent("Portfolio enquiry from " + data.get("name")) +
+      "&body=" +
+      encodeURIComponent(message);
+  });
+  copy.hidden = false;
+  copy.addEventListener("click", async () => {
+    const status = one(".copy-status");
+    try {
+      await navigator.clipboard.writeText(email);
+      status.textContent = "Email copied.";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(one(".contact-item strong"));
+      const selection = getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = "Email selected. Use Copy to save it.";
+    }
+  });
+}
+
+function scrollReveals() {
+  if (!("IntersectionObserver" in window) || motion.matches) return;
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("reveal");
+        observer.unobserve(entry.target);
       }
-      direction = -1;
-      placeCursor();
-      window.setTimeout(step, turnDelay);
-      return;
-    }
+    },
+    { threshold: 0.08 },
+  );
+  all(".section-heading,.story,.focus-item,.skill-group,.timeline article,.credential,.contact-layout").forEach(
+    (el) => {
+      if (el.matches("article"))
+        el.style.setProperty("--delay", (Array.from(el.parentNode.children).indexOf(el) % 3) * 100 + "ms");
+      observer.observe(el);
+    },
+  );
+}
 
-    if (visibleCount > 0) {
-      characters[visibleCount - 1].classList.add("is-untyped");
-      visibleCount--;
-      placeCursor();
-      window.setTimeout(step, deletingSpeed);
-      return;
-    }
-
-    direction = 1;
-    placeCursor();
-    window.setTimeout(step, restartDelay);
-  }
-
-  placeCursor();
-  window.setTimeout(step, startDelay);
-}
-animateHeroHeading();
-
-const projects = [
-  {
-    "id": "oceanlens",
-    "title": "OceanLens",
-    "subtitle": "Ocean Activity Intelligence Platform",
-    "date": "Dec 2026",
-    "type": "Individual project",
-    "role": "Geospatial analytics, machine learning, full-stack engineering & DevOps",
-    "categories": [
-      "ai",
-      "fullstack"
-    ],
-    "summary": "I built an ocean activity intelligence platform focused on Sri Lanka, combining fishing activity exploration, marine environmental analytics, interactive maps and machine learning tools.",
-    "details": [
-      "Developed interactive geospatial dashboards for exploring fishing activity and marine environmental conditions around Sri Lanka.",
-      "Integrated historical analytics, marine weather exploration, machine learning experiments and optimization tools.",
-      "Built a React and TypeScript frontend with a Python backend, PostgreSQL, Docker Compose and automated GitHub Actions workflows.",
-      "Published a Vercel showcase and a GitHub repository. The full local stack provides backend and database functionality."
-    ],
-    "tags": [
-      "Python",
-      "React",
-      "TypeScript",
-      "FastAPI",
-      "PostgreSQL",
-      "Machine Learning",
-      "Geospatial Analytics",
-      "Docker",
-      "GitHub Actions",
-      "Vercel"
-    ],
-    "cover": "assets/projects/oceanlens.webp",
-    "liveUrl": "https://ocean-lens-platform.vercel.app/",
-    "url": "https://github.com/madhusanka77/OceanLens-Platform",
-    "button": "View GitHub repository"
-  },
- {
-   "id": "ipo-lens",
-   "title": "IPO Lens",
-   "subtitle": "AI-Powered IPO Analytics & Research Platform",
-   "date": "Dec 2026",
-   "type": "Individual project",
-   "role": "Machine learning, explainable AI, full-stack engineering & DevOps",
-   "categories": ["ai", "fullstack"],
-   "summary": "I built an interactive IPO research platform combining machine learning, explainable AI and market analytics. The public demo uses fictional data and precomputed model results for educational purposes.",
-   "details": [
-     "Compared Logistic Regression, Random Forest, XGBoost and an artificial neural network using chronological data splits and balanced accuracy for model selection.",
-     "Implemented feature importance, permutation importance and individual Shapley explanations to interpret model classifications.",
-     "Built a six-page React dashboard, FastAPI REST API and PostgreSQL database, with Docker Compose and automated GitHub Actions testing.",
-     "Deployed a static Vercel showcase with 319 fictional IPO records, 64 precomputed classifications and 64 explanations. The live API and database run locally; this demo is not investment guidance."
-   ],
-   "tags": ["Python", "React", "FastAPI", "PostgreSQL", "Scikit-learn", "Explainable AI", "TensorFlow", "Keras", "Random Forest", "Docker", "GitHub Actions", "Vercel"],
-   "cover": "assets/projects/ipo-lens.webp",
-   "liveUrl": "https://ipo-lens-demo-lr9t.vercel.app/#/"
- },
- {
-   "id": "deployx",
-   "title": "DeployX",
-   "subtitle": "Automated Cloud Deployment & CI/CD Platform",
-   "date": "Nov 2026",
-   "type": "Individual project",
-   "role": "Full-stack engineering, cloud deployment & DevOps automation",
-   "categories": ["fullstack", "mobile"],
-   "summary": "I built a cloud deployment workspace that connects GitHub repositories, runs Docker-based builds, validates CI/CD pipelines with Jenkins and publishes static websites to Cloudflare Pages.",
-   "details": [
-     "Developed a React and Express workspace with GitHub authentication, repository import, project configuration and PostgreSQL-backed deployment history.",
-     "Implemented Docker-based builds for trusted static and React/Vite projects, GitHub webhook-triggered automation and Jenkins validation before automated publishing to Cloudflare Pages.",
-     "Added verified production version rollback, build and publication logs, deployment analytics and backend performance monitoring.",
-     "Released v1.0.0 on GitHub and hosted a read-only public showcase on Cloudflare Pages. The functional backend and build workers run locally; showcase metrics are sample data."
-   ],
-   "tags": ["React", "Node.js", "PostgreSQL", "Docker", "Jenkins", "CI/CD", "Express.js", "GitHub API", "Cloudflare Pages", "REST APIs", "DevOps", "Webhooks"],
-   "cover": "assets/projects/deployx.webp",
-   "liveUrl": "https://deployx-showcase.pages.dev/",
-   "url": "https://github.com/madhusanka77/DeployX",
-   "button": "View GitHub repository"
- },
- {
-   "id": "agrovision",
-   "title": "AgroVision AI",
-   "subtitle": "Intelligent Plant Disease Detection & Explainable AI",
-   "date": "Nov 2026",
-   "type": "Individual project",
-   "role": "Deep learning, computer vision, explainable AI & dashboard development",
-   "categories": ["ai"],
-   "summary": "I built a deep learning dashboard that classifies plant leaf diseases, explains predictions with Grad-CAM, and provides crop management guidance and downloadable PDF reports.",
-   "details": [
-     "Prepared a 4,652-image PlantVillage subset covering 10 healthy and disease classes across tomato, potato and bell pepper, with data augmentation, class weighting and leaf-group leakage checks.",
-     "Trained and fine-tuned MobileNetV2 and EfficientNetB0 using transfer learning. Selected EfficientNetB0 based on validation loss; it achieved 91.80% accuracy and 91.89% macro F1-score on 707 held-out test images.",
-     "Implemented Grad-CAM heatmaps, class probability analysis, model comparison charts and confusion matrices to help interpret predictions.",
-     "Built and deployed a Streamlit application with a disease library, treatment and prevention guidance, and downloadable PDF analysis reports. Real-world field-image performance requires further validation."
-   ],
-   "tags": ["Python", "TensorFlow", "Keras", "Computer Vision", "Deep Learning", "Grad-CAM", "EfficientNetB0", "MobileNetV2", "Transfer Learning", "Streamlit", "Plotly", "ReportLab"],
-   "cover": "assets/projects/agrovision.webp",
-   "liveUrl": "https://agrovision-ai-7.streamlit.app/",
-   "url": "https://github.com/madhusanka77/AgroVision-AI",
-   "button": "View GitHub repository"
- },
- {
-   "id": "energywise",
-   "title": "EnergyWise AI",
-   "subtitle": "Intelligent Building Energy Analytics & Optimization System",
-   "date": "2026",
-   "type": "Individual project",
-   "role": "Energy analytics, regression modeling and dashboard development",
-   "categories": ["ai"],
-   "summary": "I built an R Shiny dashboard to predict how much heating and cooling a building needs. Users can change design inputs, compare the predictions and rank building designs.",
-   "details": [
-     "Built a machine learning pipeline using 768 simulated building configurations to predict heating and cooling loads.",
-     "Explored relationships between design features and energy loads using hypothesis tests, ANOVA, correlation analysis and principal component analysis (PCA).",
-     "Trained and evaluated 12 models across six regression algorithms using grouped cross-validation and hyperparameter tuning.",
-     "Deployed a dashboard on Posit Connect Cloud with 21 visualizations, model explanations, what-if simulations, bulk predictions and weighted design rankings."
-   ],
-   "tags": ["R", "Shiny", "ggplot2", "Plotly", "Random Forest", "XGBoost", "dplyr", "glmnet", "PCA"],
-   "liveUrl": "https://01a21c4e-cd7a-35ee-4f51-074caae3c925.share.connect.posit.cloud/",
-   "url": "https://github.com/madhusanka77/EnergyWise-AI",
-   "button": "View GitHub repository"
- },
- {
-   id: "cardiopredict",
-   title: "CardioPredict AI",
-   subtitle: "Heart Disease Prediction System",
-   date: "2026",
-   type: "Individual project",
-   role: "Machine learning, model evaluation & explainable AI",
-   categories: ["ai"],
-   summary: "I built a Streamlit dashboard to explore heart disease predictions. It compares classification models and uses SHAP to show how individual features contribute to a prediction.",
-   details: [
-     "Built an end-to-end pipeline for data preprocessing, feature engineering and feature selection.",
-     "Compared Logistic Regression, Random Forest and SVM using stratified 5-fold cross-validation. Logistic Regression achieved 88.52% accuracy and 92.86% recall on the test set.",
-     "Integrated SHAP to visualize global feature importance and explain individual predictions.",
-     "Built an interactive prediction and model analytics dashboard and deployed it on Streamlit Community Cloud."
-   ],
-   tags: ["Python", "Scikit-learn", "SHAP", "Streamlit", "Pandas", "NumPy", "Matplotlib", "Seaborn"],
-   cover: "assets/projects/CardioPredict AI Dashboard.png",
-   liveUrl: "https://cardiopredict-ai-777.streamlit.app/",
-   url: "https://github.com/madhusanka77/CardioPredict-AI",
-   button: "View GitHub repository"
- },
- {id:"eliteauto",title:"EliteAuto",subtitle:"AI-powered dealership management",date:"2026",type:"Individual project",role:"AI, machine learning & full-stack development",categories:["ai","fullstack"],summary:"I built a dealership app that estimates used-car prices from vehicle features. A Python service runs the Random Forest model and sends its estimate to the web app.",details:["Developed and integrated a Random Forest regression model with Python, Pandas and Scikit-learn to estimate vehicle market prices from vehicle attributes.","Built a dedicated Flask AI microservice for model inference and Gemini-powered negotiation, intent analysis and lead scoring.","Extracted structured vehicle information from unstructured advertisements; implemented inventory valuation analytics and PDF brochure generation."],tags:["Python","Scikit-learn","Pandas","Flask","Gemini 2.5 Flash","Java","Spring Boot","React","MySQL","ReportLab"],url:"https://github.com/madhusanka77/EliteAuto-AI-System",button:"View source"},
- {id:"medisafe",title:"MediSafe AI",subtitle:"AI pharmacy & clinical assistant",date:"Nov 2026",type:"Individual project",role:"Generative AI & document processing",categories:["ai","fullstack"],summary:"I built a chatbot that answers questions in Sinhala and English. It supports voice input and lets users ask questions about an uploaded PDF.",details:["Integrated the Google Gemini large language model with a React and Spring Boot application.","Implemented English and Sinhala natural language conversations, voice-based input, and AI-assisted PDF report analysis.","Created exportable conversation records for structured information management."],tags:["Java","Spring Boot","React","Gemini API","REST APIs","NLP","Generative AI"],url:"https://github.com/madhusanka77/medisafe-ai-chatbot",button:"View source"},
- {id:"ridelink",title:"RideLink",subtitle:"Microservices ride-sharing system",date:"2026",type:"Group project · 4 members",role:"My contribution: Account Service",categories:["fullstack"],summary:"I built the account service for our ride-sharing project. It handles registration, sign-in and role-based access for the other services.",details:["Developed the Account Service microservice for registration, authentication and user account management.","Implemented JWT-based authentication, role-based access control, REST APIs and MongoDB persistence.","Worked with independent service boundaries and inter-service integration, using feature branches and pull requests."],tags:["Java 21","Spring Boot","Spring Security","MongoDB","JWT","REST APIs","Swagger/OpenAPI","Git"],url:"https://github.com/SachithUdaKara65/AD-RIde-Link/tree/main/account-service",button:"View my module"},
- {id:"gps",title:"Real-Time GPS Tracking",subtitle:"Cross-platform location tracking",date:"2026",type:"Individual project",role:"Mobile development & serverless cloud",categories:["mobile","fullstack"],summary:"I built a GPS tracker for Android and the web. It shows live locations on a map and uses location updates to calculate distance, speed and arrival times.",details:["Built a shared Android and web application using React Native and Expo with interactive OpenStreetMap/Leaflet maps.","Implemented GPS updates, geospatial speed, distance and ETA calculations, plus signal-loss detection.","Integrated a serverless location-history backend using Netlify Functions and Blobs; deployed a web app and Android APK."],tags:["React Native","Expo","JavaScript","OpenStreetMap","Leaflet","Netlify Functions","Netlify Blobs"],url:"https://github.com/madhusanka77/bus-transit-tracker",button:"View source"},
- {id:"lifedrop",title:"LifeDrop",subtitle:"Smart blood bank management",date:"Feb – Mar 2026",type:"Group project",role:"My contribution: Blood Inventory Management",categories:["fullstack"],summary:"I developed the blood inventory module for our blood bank system. The frontend is deployed on Vercel; login, registration and live inventory operations require the backend API to be deployed and connected.",details:["Implemented stock monitoring, collection and expiry date tracking and low-stock alerts as part of the blood inventory module.","Developed REST APIs and MySQL database integration for blood inventory operations.","Collaborated with team members to integrate the inventory module into the overall application.","Deployed the React frontend to Vercel. The current public deployment provides the frontend UI; backend-powered features are not yet connected to a production backend."],tags:["Java","Spring Boot","React","MySQL","Spring Data JPA","REST APIs"],liveUrl:"https://blood-bank-management-system-livid.vercel.app/",url:"https://github.com/madhusanka77/blood-bank-management-system",button:"View repository"},
- {id:"assignment",title:"Assignment Service",subtitle:"Web application & software quality",date:"Dec 2025 – Feb 2026",type:"Team project · 2 members",role:"My contribution: Quality Assurance & Code Review",categories:["qa","fullstack"],summary:"A teammate and I worked on this assignment service. My role was quality management. I checked the frontend and backend code and discussed fixes with my teammate.",details:["Reviewed frontend and backend code to identify defects, maintainability issues and improvement opportunities.","Collaborated with the developer to improve code quality and application reliability.","Worked with a project stack including Spring Boot, React, PostgreSQL and cloud deployment technologies."],tags:["Code review","Software QA","Java","Spring Boot","React","PostgreSQL","AWS EC2","Azure","Oracle Cloud","Nginx","Vercel"],liveUrl:"https://www.assignmentservice.net",button:"Visit website"},
- {id:"orbit",title:"Orbit",subtitle:"Project management system",date:"Feb 2026",type:"Individual project",role:"Full-stack MERN development",categories:["fullstack"],summary:"I built a shared workspace for organizing projects and tasks. The dashboard calculates progress from task statuses so people can see what’s still open.",details:["Developed a full-stack project and workspace management platform with RESTful APIs.","Implemented JWT authentication, Bcrypt password hashing, automated email verification and role-based access.","Built a dynamic task dashboard with project completion calculations, task statuses and a glassmorphism interface."],tags:["React","Node.js","Express","MongoDB","Mongoose","JWT","Nodemailer","CSS"],liveUrl:"https://orbit-project-management-system-eight.vercel.app/",url:"https://github.com/madhusanka77/Orbit-Project-Management-System",button:"View source"},
- {id:"smartcampus",title:"SmartCampus",subtitle:"Campus management system",date:"2025",type:"Individual project",role:"Full-stack MERN development",categories:["fullstack"],summary:"I built a campus app where students can download course materials and book lecture halls. Administrators have a separate dashboard to manage resources.",details:["Built separate student and admin dashboards using the MERN stack.","Implemented academic resource uploads, categorization and downloads, lecture hall booking and profile management.","Integrated email verification, notifications, password hashing, JWT and role-based authentication."],tags:["React","Node.js","Express","MongoDB","JavaScript","HTML","CSS","JWT","Bcrypt"],liveUrl:"https://smart-campus-psi-two.vercel.app/",url:"https://github.com/madhusanka77/SmartCampus",button:"View source"}
-];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const grid=document.getElementById("project-grid");
-const dialog=document.getElementById("project-dialog");
-const dialogContent=document.getElementById("dialog-content");
-const linkIcon='<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a4 4 0 0 0 6 .5l3.5-3.5a4 4 0 0 0-5.7-5.7L12 6M14 11a4 4 0 0 0-6-.5L4.5 14a4 4 0 0 0 5.7 5.7L12 18"/></svg>';
-function tags(arr){return arr.map(v=>'<span>'+esc(v)+'</span>').join("")}
-const liveIcon = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3h7v7m0-7L10 14"/><path d="M11 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/></svg>';
-function projectLink(project, url, label, icon, withText) {
-  const classes = withText ? ' class="button ghost"' : "";
-  return `<a${classes} href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="${esc(label)}" aria-label="${esc(project.title)} — ${esc(label)}">${icon}${withText ? esc(label) : ""}</a>`;
-}
-function projectLinks(project, withText = false) {
-  const links = [];
-  if (project.liveUrl) links.push(projectLink(project, project.liveUrl, "Open live app", liveIcon, withText));
-  if (project.url) {
-    const icon = project.url.startsWith("https://github.com/") ? githubIcon : linkIcon;
-    links.push(projectLink(project, project.url, project.button, icon, withText));
-  }
-  return links.join("");
-}
-const infoIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10.5v6m0-9v1"/></svg>';
-const githubIcon = document.querySelector('.socials a[aria-label="GitHub profile"] svg').outerHTML.replace("<svg", '<svg class="icon" aria-hidden="true"');
-const featuredCount = 6;
-function renderProjects() {
-  grid.innerHTML = projects.map((p, index) => {
-    const title = esc(p.title);
-    const id = esc(p.id);
-    const detailsButton = p.liveUrl ? "" : `<button type="button" data-project="${id}" aria-label="Project details for ${title}" title="Project details">${infoIcon}</button>`;
-    return `
-      <article class="project-card" id="project-${id}" data-categories="${p.categories.join(" ")}" ${index >= featuredCount ? "hidden" : ""}>
-        <div class="project-cover">
-          <img src="${esc(p.cover || `assets/projects/${p.id}.webp`)}" width="800" height="450" alt="" loading="lazy">
-          <div class="cover-actions">
-            ${detailsButton}
-            ${projectLinks(p)}
-          </div>
-        </div>
-        <div class="project-body">
-          <h3><button type="button" data-project="${id}">${title}<span aria-hidden="true">＋</span></button></h3>
-          <p class="project-desc">${esc(p.summary)}</p>
-          <div class="tags">${tags(p.tags.slice(0, 6))}</div>
-        </div>
-      </article>`;
-  }).join("");
-}
-renderProjects();
-let lastFocused=null;
-grid.addEventListener("click",e=>{
- const b=e.target.closest("button[data-project]");
- if(!b)return;
- const p=projects.find(item=>item.id===b.dataset.project);
- if(!p)return;
- lastFocused=b;
- dialogContent.innerHTML='<span class="type-badge">'+esc(p.type)+' · '+esc(p.date)+'</span><h2 class="dialog-content-heading" id="dialog-title">'+esc(p.title)+' — '+esc(p.subtitle)+'</h2><p class="project-role">'+esc(p.role)+'</p><p class="dialog-summary">'+esc(p.summary)+'</p><h4>Technical highlights</h4><ul>'+p.details.map(d=>'<li>'+esc(d)+'</li>').join("")+'</ul><h4>Technology stack</h4><div class="tags">'+tags(p.tags)+'</div><div class="project-links">'+projectLinks(p, true)+'</div>';
- dialog.setAttribute("aria-labelledby","dialog-title");
- dialog.showModal();
- document.body.style.overflow="hidden";
-});
-dialog.querySelector(".dialog-close").addEventListener("click",()=>dialog.close());
-dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
-dialog.addEventListener("close",()=>{document.body.style.overflow="";if(lastFocused)lastFocused.focus()});
-const filterRow = document.querySelector(".filter-row");
-const filters = Array.from(filterRow.querySelectorAll(".filter"));
-const allProjectsCount = filterRow.querySelector('[data-filter="all"] span');
-if (allProjectsCount) allProjectsCount.textContent = String(projects.length);
-const collectionToggle = document.getElementById("project-collection-toggle");
-let showAll = false;
-function updateProjectView(category = "all") {
-  let count = 0;
-  Array.from(grid.children).forEach((card, index) => {
-    const matches = category === "all" || card.dataset.categories.split(" ").includes(category);
-    card.hidden = !(matches && (showAll || index < featuredCount));
-    if (!card.hidden) count++;
-  });
-  filters.forEach(button => {
-    const selected = button.dataset.filter === category;
-    button.classList.toggle("active", selected);
-    button.setAttribute("aria-pressed", String(selected));
-  });
-  filterRow.hidden = !showAll;
-  collectionToggle.setAttribute("aria-expanded", String(showAll));
-  collectionToggle.textContent = showAll ? "Back to Featured Projects" : "View All Projects";
-  document.getElementById("filter-count").textContent = `Showing ${count} ${showAll ? "" : "featured "}${count === 1 ? "project" : "projects"}.`;
-}
-filters.forEach(button => button.addEventListener("click", () => updateProjectView(button.dataset.filter)));
-collectionToggle.hidden = false;
-collectionToggle.addEventListener("click", () => {
-  showAll = !showAll;
-  updateProjectView();
-  const destination = showAll ? filters[0] : grid.querySelector("h3 button");
-  destination.focus({preventScroll:true});
-  document.getElementById("projects").scrollIntoView({block:"start"});
-});
-const menu=document.querySelector(".menu-toggle"),nav=document.getElementById("navigation");
-function hideMenu(){nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.setAttribute("aria-label","Open navigation")}
-menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Close navigation":"Open navigation")});
-nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",hideMenu));
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open")){hideMenu();menu.focus()}});
-if("IntersectionObserver" in window){
- const navLinks=Array.from(nav.querySelectorAll("a"));
- const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){navLinks.forEach(link=>link.classList.toggle("active",link.getAttribute("href")==="#"+entry.target.id));}}},{rootMargin:"-25% 0px -55% 0px"});
- document.querySelectorAll("main section[id]").forEach(section=>observer.observe(section));
-}
-const form=document.getElementById("contact-form");
-form.addEventListener("submit",e=>{
- e.preventDefault();
- if(!form.reportValidity())return;
- const data=new FormData(form);
- const message=data.get("message")+"\n\nFrom: "+data.get("name")+"\nEmail: "+data.get("email");
- document.getElementById("form-note").textContent="Your email draft is ready to open. Review it and send from your email app.";
- window.location.href="mailto:madhusanka.path@gmail.com?subject="+encodeURIComponent("Portfolio enquiry from " + data.get("name"))+"&body="+encodeURIComponent(message);
-});
-
-// Keep the full skills list in sync with the CV cards; only technical skills scroll.
-const skillNames = [...new Set(Array.from(
-  document.querySelectorAll("#skills .tags span"), tag => tag.textContent.trim()
-))];
-const technicalSkillNames = [...new Set(Array.from(
-  document.querySelectorAll("#skills .skill-group:not([data-nontechnical]) .tags span"),
-  tag => tag.textContent.trim()
-))];
-const marquee = document.querySelector(".tech-marquee");
-const track = marquee.querySelector(".tech-track");
-const pills = document.getElementById("tech-pills");
-const toggleSkills = document.querySelector(".tech-toggle");
-const row = document.createElement("div");
-row.className = "tech-row";
-for (const name of skillNames) {
-  const pill = document.createElement("li");
-  pill.textContent = name;
-  pills.append(pill);
-}
-for (const name of technicalSkillNames) {
-  const label = document.createElement("span");
-  label.textContent = name;
-  row.append(label);
-}
-track.append(row, row.cloneNode(true));
-// Cap the scrolling speed even when new skills lengthen the marquee.
-function updateMarqueeDuration() {
-  const width = row.getBoundingClientRect().width;
-  if (width > 0) track.style.animationDuration = `${Math.max(156, width / 40)}s`;
-}
-updateMarqueeDuration();
-if ("ResizeObserver" in window) {
-  const marqueeObserver = new ResizeObserver(updateMarqueeDuration);
-  marqueeObserver.observe(row);
-} else {
-  window.addEventListener("resize", updateMarqueeDuration);
-}
-toggleSkills.hidden = false;
-toggleSkills.addEventListener("click", () => {
-  const expanding = pills.hidden;
-  marquee.hidden = expanding;
-  pills.hidden = !expanding;
-  toggleSkills.setAttribute("aria-expanded", String(expanding));
-  toggleSkills.textContent = expanding ? "Show less" : "See all skills";
-});
-// Reveal the five section headings once as they enter the viewport.
-function initSectionScrollReveal() {
-  if (!("IntersectionObserver" in window)) return;
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (reducedMotion.matches) return;
-
-  const groups = [
-    document.querySelector("#about .about-story"),
-    ...document.querySelectorAll("#projects .section-heading, #skills .section-heading, #journey .section-heading, #contact .section-heading")
-  ].filter(Boolean);
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      const group = entry.target.parentElement;
-      group.classList.add("scroll-reveal-visible");
-      observer.unobserve(entry.target);
-    }
-  }, { threshold: 0.15 });
-
-  for (const group of groups) {
-    const heading = group.querySelector("h2");
-    if (!heading) continue;
-    group.classList.add("scroll-reveal");
-    observer.observe(heading);
-  }
-
-  // Never hide content again if reduced motion is enabled mid-session.
-  reducedMotion.addEventListener("change", event => {
-    if (!event.matches) return;
-    observer.disconnect();
-    groups.forEach(group => group.classList.remove("scroll-reveal"));
-  });
-}
-initSectionScrollReveal();
+navigation();
+typeHeading();
+technologyList();
+projectGallery();
+contact();
+scrollReveals();
