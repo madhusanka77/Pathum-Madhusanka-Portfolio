@@ -142,23 +142,13 @@ function technologyList() {
 }
 
 function projectGallery() {
-  const gallery = one(".gallery"),
-    grid = one("#project-grid"),
-    viewport = one(".viewport");
-  const cards = all(".project-card", grid),
-    dialog = one("#project-dialog");
+  const gallery = one(".gallery");
+  const cards = all(".project-card", gallery);
+  const dialog = one("#project-dialog");
   if (typeof dialog.showModal !== "function") return;
-  const controls = one(".controls"),
-    dots = one(".dots");
-  const prev = one(".prev"),
-    next = one(".next"),
-    filters = all(".filter");
+  const filters = all(".filter");
   const toggle = one("#project-collection-toggle");
-  let expanded = false,
-    matches = [],
-    page = 0,
-    size = 1,
-    pages = 0;
+  let expanded = false;
   let opener;
   function showProject(card) {
     const clone = (selector) => one(selector, card).cloneNode(true);
@@ -178,7 +168,7 @@ function projectGallery() {
       clone(".summary"),
       ...all("h4:not(.subtitle), ul", detail),
       clone(".tags"),
-      clone(".project-links"),
+      ...all(".project-links", card).map((links) => links.cloneNode(true)),
     );
     opener = one(".details", card);
     dialog.showModal();
@@ -189,63 +179,44 @@ function projectGallery() {
     if (event.target === dialog) dialog.close();
   });
   dialog.addEventListener("close", () => opener?.focus({ preventScroll: true }));
+  // Keep the original text links for the dialog and the no-JavaScript layout.
+  const githubIcon = one('.socials a[href*="github.com"] svg');
+  function addActions(card) {
+    const links = all(".project-links a[href]", card).filter((link) => link.href.startsWith("https://"));
+    if (!links.length) return;
+    const actions = document.createElement("div");
+    actions.className = "cover-actions";
+    for (const link of links) {
+      const action = link.cloneNode(false);
+      const github = new URL(link.href).hostname === "github.com";
+      const icon = (github && githubIcon ? githubIcon : one("svg", link)).cloneNode(true);
+      if (!github) {
+        one("path", icon).setAttribute("d", "M9 2h5v5m0-5L7 9M6 3H2v11h11v-4");
+        icon.setAttribute("stroke-width", "1.35");
+        icon.setAttribute("stroke-linejoin", "round");
+        icon.setAttribute("stroke-linecap", "round");
+      }
+      icon.setAttribute("aria-hidden", "true");
+      action.title = github ? "GitHub" : "Live demo";
+      action.append(icon);
+      actions.append(action);
+    }
+    one(".cover", card).append(actions);
+  }
   for (const card of cards) {
-    one(".details", card).hidden = false;
+    const button = one(".details", card);
+    button.textContent = "+";
+    button.hidden = false;
+    button.setAttribute("aria-controls", dialog.id);
+    button.addEventListener("click", () => showProject(card));
+    one("h3", card).after(button);
     one(".project-detail", card).hidden = true;
+    addActions(card);
   }
-  let swiped = false;
-  grid.addEventListener("dragstart", (event) => {
-    if (event.target.matches("img")) event.preventDefault();
-  });
-  grid.addEventListener("click", (event) => {
-    if (swiped) {
-      event.preventDefault();
-      return;
-    }
-    const trigger = event.target.closest(".details,.cover,h3");
-    if (trigger) showProject(trigger.closest(".project-card"));
-  });
-  // The final page may overlap the preceding page to avoid empty slots.
-  function go(index) {
-    page = Math.max(0, Math.min(pages - 1, index));
-    viewport.scrollLeft = 0;
-    const first = Math.max(0, Math.min(page * size, matches.length - size));
-    const stride = matches[0].getBoundingClientRect().width + parseFloat(getComputedStyle(grid).columnGap);
-    grid.style.transform = "translateX(" + -first * stride + "px)";
-    matches.forEach((card, i) => (card.inert = i < first || i >= first + size));
-    prev.setAttribute("aria-disabled", String(page === 0));
-    next.setAttribute("aria-disabled", String(page === pages - 1));
-    const start = Math.max(0, Math.min(page - 2, pages - 5));
-    all("button", dots).forEach((dot, i) => {
-      dot.hidden = i < start || i >= start + 5;
-      if (i === page) dot.setAttribute("aria-current", "true");
-      else dot.removeAttribute("aria-current");
-    });
-    one("#filter-count").textContent =
-      "Showing projects " +
-      (first + 1) +
-      " to " +
-      Math.min(first + size, matches.length) +
-      " of " +
-      matches.length +
-      ".";
-  }
-  function layout(reset = false) {
-    const oldIndex = page * size;
-    size = Number(getComputedStyle(gallery).getPropertyValue("--shown"));
-    pages = Math.ceil(matches.length / size);
-    controls.hidden = pages <= 1;
-    dots.replaceChildren();
-    for (let i = 0; i < pages; i++) {
-      const dot = document.createElement("button");
-      dot.setAttribute("aria-label", "Show project page " + (i + 1) + " of " + pages);
-      dot.addEventListener("click", () => go(i));
-      dots.append(dot);
-    }
-    go(reset ? 0 : Math.floor(oldIndex / size));
-  }
+  gallery.classList.add("enhanced");
+  gallery.tabIndex = -1;
   function filter(category = "all") {
-    matches = cards.filter((card, i) => {
+    const matches = cards.filter((card, i) => {
       const selected = category === "all" || card.dataset.categories.split(" ").includes(category);
       card.hidden = !selected || (!expanded && i >= 6);
       return !card.hidden;
@@ -254,13 +225,8 @@ function projectGallery() {
     one(".filter-row").hidden = !expanded;
     toggle.setAttribute("aria-expanded", String(expanded));
     toggle.textContent = expanded ? "Back to Featured Projects" : "View All Projects";
-    layout(true);
+    one("#filter-count").textContent = "Showing " + matches.length + " projects.";
   }
-  gallery.classList.add("carousel");
-  gallery.setAttribute("role", "region");
-  gallery.setAttribute("aria-roledescription", "carousel");
-  gallery.setAttribute("aria-label", "Project gallery");
-  gallery.tabIndex = 0;
   toggle.hidden = false;
   toggle.addEventListener("click", () => {
     expanded = !expanded;
@@ -269,42 +235,7 @@ function projectGallery() {
     one("#projects").scrollIntoView();
   });
   filters.forEach((button) => button.addEventListener("click", () => filter(button.dataset.filter)));
-  prev.addEventListener("click", () => go(page - 1));
-  next.addEventListener("click", () => go(page + 1));
-  gallery.addEventListener("keydown", (event) => {
-    const target = { ArrowLeft: page - 1, ArrowRight: page + 1, Home: 0, End: pages - 1 }[event.key];
-    if (typeof target !== "number") return;
-    event.preventDefault();
-    const cardFocus = grid.contains(document.activeElement);
-    go(target);
-    if (cardFocus) one(".project-card:not([hidden]):not([inert]) .details", grid).focus({ preventScroll: true });
-    else if (dots.contains(event.target)) one("[aria-current]", dots).focus();
-  });
-  let start;
-  viewport.addEventListener("pointerdown", (event) => {
-    swiped = false;
-    if (event.isPrimary) start = { x: event.clientX, y: event.clientY };
-  });
-  viewport.addEventListener("pointercancel", () => (start = null));
-  viewport.addEventListener("pointerup", (event) => {
-    if (!start) return;
-    const dx = event.clientX - start.x,
-      dy = event.clientY - start.y;
-    start = null;
-    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-      swiped = true;
-      go(page + (dx < 0 ? 1 : -1));
-      setTimeout(() => (swiped = false), 350);
-    }
-  });
   filter();
-  let width = viewport.clientWidth;
-  addEventListener("resize", () => {
-    if (viewport.clientWidth !== width) {
-      width = viewport.clientWidth;
-      layout();
-    }
-  });
 }
 
 function contact() {
