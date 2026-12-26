@@ -374,7 +374,6 @@ h1 .cursor:after {
   align-items: center;
 }
 .bio h3,
-.sub-heading,
 .contact-info h3 {
   font-size: clamp(24px, 2.4vw, 35px);
 }
@@ -383,7 +382,6 @@ h1 .cursor:after {
   width: 78px;
 }
 .columns,
-.timeline,
 .contact-layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -443,7 +441,6 @@ h1 .cursor:after {
   gap: var(--gap);
 }
 .skill-group,
-.timeline article,
 .credential,
 .project-card {
   box-shadow: var(--shadow);
@@ -555,18 +552,179 @@ h1 .cursor:after {
   justify-content: center;
   font-size: var(--small-size);
 }
-.sub-heading {
-  text-align: center;
-  margin-bottom: 32px;
+/* The path starts at O/L and leads up to the current degree. */
+#journey { padding-bottom: clamp(24px, 3vw, 48px); }
+#journey .section-heading { margin-bottom: clamp(32px, 3.2vw, 54px); }
+.education-map {
+  --route-color: #153e62;
+  --road-width: clamp(148px, 13vw, 190px);
+  --pin-size: clamp(58px, 4.7vw, 70px);
+  display: grid;
+  max-width: 1180px;
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1fr) var(--road-width) minmax(0, 1fr);
+  grid-template-rows: repeat(4, auto);
+  position: relative;
 }
-.timeline article {
-  padding: 32px 36px;
+.edu-degree { --step: 1; }
+.edu-diploma { --step: 2; }
+.edu-al { --step: 3; }
+.edu-ol { --step: 4; }
+.edu-stop, .edu-track, .edu-pin { grid-row: var(--step); }
+.edu-stop {
+  position: relative;
+  align-self: center;
+  grid-column: 3;
+  margin-block: clamp(40px, 3.7vw, 60px);
+  padding: clamp(18px, 1.55vw, 24px) clamp(21px, 1.85vw, 30px);
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #123e6012;
+  box-shadow: 0 7px 32px #17304f0c, 0 2px 5px #17304f04;
 }
-.timeline h3 {
-  margin: 8px 0 12px;
+.edu-stop.edu-degree {
+  border-color: #f6c6c2;
+  box-shadow: 0 8px 32px #ba3c3210;
 }
-.timeline small {
-  font-size: 0.9em;
+.edu-stop::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  border: inherit;
+  border-width: 1px 0 0 1px;
+  transform: translate(-53%, -50%) rotate(-45deg);
+}
+@media (min-width: 901px) {
+  .edu-stop:is(.edu-ol, .edu-diploma) {
+    grid-column: 1;
+    text-align: right;
+  }
+  .edu-stop:is(.edu-ol, .edu-diploma)::after {
+    left: 100%;
+    transform: translate(-47%, -50%) rotate(135deg);
+  }
+}
+.edu-stop .timeline-date {
+  font-size: clamp(14px, 1.08vw, 16px);
+  font-weight: 650;
+  line-height: 1.4;
+}
+.edu-degree .timeline-date::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--coral);
+  margin: 0 9px 2px 2px;
+  box-shadow: 0 0 0 4px #ec5b531a;
+}
+.edu-stop h3 {
+  margin-top: 7px;
+  font-size: clamp(21px, 1.75vw, 26px);
+  line-height: 1.23;
+}
+.edu-stop p,
+.edu-stop small {
+  font-size: clamp(14px, 1.1vw, 16px);
+  line-height: 1.5;
+  text-wrap: balance;
+  color: #465568;
+}
+.edu-stop p {
+  margin-top: 10px;
+}
+.edu-grades {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 3px 18px;
+}
+.edu-grades span { white-space: nowrap; }
+.edu-stop small {
+  display: block;
+  margin-top: 3px;
+}
+.edu-route { display: contents; }
+.edu-track, .edu-pin {
+  grid-column: 2;
+  pointer-events: none;
+}
+.edu-track {
+  position: relative;
+  min-height: clamp(234px, 18.4vw, 288px);
+}
+.edu-track svg {
+  position: absolute;
+  top: 0;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+.edu-track:is(.edu-diploma, .edu-ol) svg { transform: scaleX(-1); }
+.edu-pin {
+  position: relative;
+  place-self: center;
+  left: 16.6667%;
+  width: var(--pin-size);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: var(--route-color);
+  color: white;
+  border-radius: 50%;
+  border: 4px solid white;
+  box-shadow: 0 0 0 1px #153e6220, 0 5px 13px #002d5b22;
+}
+.edu-pin:is(.edu-diploma, .edu-ol) { left: -16.6667%; }
+.edu-pin svg {
+  width: 56%;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.edu-pin.edu-degree {
+  background: var(--coral);
+  box-shadow: 0 0 0 5px #ec5b531a, 0 6px 15px #ae322122;
+}
+/* Keep the same newest-first order on narrower displays. */
+@media (max-width: 900px) {
+  .education-map {
+    --pin-size: clamp(44px, 8vw, 60px);
+    max-width: 670px;
+    grid-template-columns: var(--pin-size) minmax(0, 1fr);
+    column-gap: clamp(16px, 3.5vw, 32px);
+  }
+  .edu-stop {
+    grid-column: 2;
+    margin-block: clamp(40px, 8vw, 52px);
+    padding: clamp(15px, 4.5vw, 24px);
+  }
+  .edu-stop p, .edu-stop small { text-wrap: pretty; }
+  .edu-track, .education-map .edu-pin {
+    grid-column: 1;
+    left: auto;
+    border-width: 3px;
+  }
+  .edu-track { min-height: 0; }
+  .edu-track svg { display: none; }
+  .edu-track::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin-inline: auto;
+    width: 12px;
+    background: repeating-linear-gradient(white 0 6px, transparent 6px 13px) center / 2px 100% no-repeat,
+      var(--route-color);
+  }
+  .edu-track.edu-degree::before { top: 50%; }
+  .edu-track.edu-ol::before { bottom: 50%; }
 }
 /* Gallery. All cards and full details are readable before enhancement. */
 #projects {
@@ -837,11 +995,173 @@ dialog .project-links a {
   padding: 8px 0;
 }
 /* Credentials, contact, and footer */
+/* Certifications. The local SVG symbols are defined in #credentials. */
 .credential {
+  --brand-ink: #fff;
+  --brand-logo: var(--brand-ink);
+  --motif: 0.115;
+  --inset: clamp(21px, 2vw, 30px);
+  color: var(--brand-ink);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px -12px #05274636;
+  text-align: left;
+  padding: 0;
+  position: relative;
+  isolation: isolate;
+  transition: transform 0.36s var(--ease), box-shadow 0.36s var(--ease);
+}
+.credential--futurelearn {
+  background: radial-gradient(ellipse at top right, #e20098, transparent 70%),
+    linear-gradient(118deg, #900065, #c00088);
+}
+.credential--cisco {
+  background: radial-gradient(ellipse at bottom right, #123e60, transparent 78%),
+    linear-gradient(110deg, #051526, #081f32);
+  --motif: 0.09;
+}
+.credential--mongodb {
+  background: radial-gradient(ellipse at top right, #064738, transparent 80%), #001e2b;
+  --brand-logo: #00ed64;
+  --motif: 0.16;
+}
+.credential--kaggle {
+  --brand-ink: #182029;
+  --motif: 0.075;
+  background: radial-gradient(ellipse at bottom left, #d8f4eb, transparent 64%),
+    radial-gradient(ellipse at top left, #ffcc35, transparent 72%),
+    linear-gradient(135deg, #ffde71, #fff3c6 59%, #ffdc65);
+}
+.credential-link {
   display: flex;
   flex-direction: column;
+  height: 100%;
+  padding: var(--inset);
+  border-radius: inherit;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  color: inherit;
+}
+.credential-link:hover {
+  color: inherit;
+}
+.credential-link:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 4px;
+}
+.credential-motif {
+  position: absolute;
+  z-index: -1;
+  width: 52%;
+  height: auto;
+  top: 50%;
+  right: -5%;
+  transform: translateY(-50%);
+  fill: var(--brand-logo);
+  opacity: var(--motif);
+  pointer-events: none;
+  transition: transform 0.65s var(--ease);
+}
+.credential--cisco .credential-motif {
+  width: 62%;
+  right: -9%;
+}
+.credential--mongodb .credential-motif {
+  width: 59%;
+  right: -11%;
+  transform: translateY(-50%) rotate(20deg);
+}
+.credential--kaggle .credential-motif {
+  height: 66%;
+  width: auto;
+  right: 2%;
+}
+.credential-head,
+.credential-action {
+  display: flex;
   align-items: center;
-  padding: 40px 25px;
+  justify-content: space-between;
+  gap: 12px;
+}
+.credential-head {
+  margin-bottom: 23px;
+}
+.credential-logo {
+  width: 39px;
+  height: 39px;
+  fill: var(--brand-logo);
+}
+.credential--cisco .credential-logo {
+  width: 72px;
+}
+.credential--mongodb .credential-logo {
+  width: 20px;
+  height: 39px;
+}
+.credential--kaggle .credential-logo {
+  width: 27px;
+}
+.credential .credential-date {
+  color: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 600;
+  text-align: right;
+}
+.credential h3 {
+  color: inherit;
+  font-size: clamp(21px, 1.8vw, 27px);
+  line-height: 1.22;
+  font-weight: 650;
+  text-wrap: balance;
+}
+.credential p {
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.5;
+  font-weight: 500;
+  margin: 9px 0 23px;
+}
+.credential-action {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid #ffffff50;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 650;
+}
+.credential--kaggle .credential-action {
+  border-color: #18202936;
+}
+.credential-action svg {
+  width: 19px;
+  height: 19px;
+  transition: transform 0.36s var(--ease);
+}
+@media (hover: hover) {
+  .credential:hover {
+    box-shadow: 0 18px 34px -16px #05274659;
+  }
+  .credential-link:hover .credential-motif {
+    transform: translateY(-50%) scale(1.08);
+  }
+  .credential--mongodb .credential-link:hover .credential-motif {
+    transform: translateY(-50%) rotate(23deg) scale(1.08);
+  }
+  .credential-link:hover .credential-action svg {
+    transform: translate(2px, -2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .credentials .credential:hover,
+  .credential-link:hover .credential-action svg {
+    transform: none;
+  }
+  .credential-link:hover .credential-motif {
+    transform: translateY(-50%);
+  }
+  .credential--mongodb .credential-link:hover .credential-motif {
+    transform: translateY(-50%) rotate(20deg);
+  }
 }
 /* Center the remaining cards in a partially filled row. */
 @media (min-width: 961px) {
@@ -855,40 +1175,6 @@ dialog .project-links a {
     width: calc((100% - var(--gap)) / 2);
     justify-self: center;
   }
-}
-.credential-mark {
-  color: var(--coral);
-  width: 62px;
-  height: 62px;
-  border: 1px solid var(--coral);
-  padding: 10px;
-  border-radius: 50%;
-  margin-bottom: 22px;
-}
-.mongo {
-  color: #16814b;
-}
-.credential > div + div {
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  flex: 1;
-}
-.credential h3 {
-  margin: 12px 0;
-}
-.credential p {
-  margin-bottom: 26px;
-}
-.credential .text-link {
-  margin-top: auto;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  padding: 10px 18px;
-}
-.credential .text-link:hover {
-  border-color: var(--coral);
-  text-decoration: none;
 }
 .contact-layout {
   max-width: 1100px;
@@ -997,8 +1283,7 @@ footer .text-link:hover {
 @media (hover: hover) {
   .skill-group:hover,
   .project-card:hover,
-  .credential:hover,
-  .timeline article:hover {
+  .credential:hover {
     transform: translateY(-5px);
   }
   .project-card:hover h3 {
@@ -1211,7 +1496,6 @@ footer .text-link:hover {
   }
   .story,
   .columns,
-  .timeline,
   .contact-layout {
     grid-template-columns: 100%;
     gap: 32px;
@@ -1237,9 +1521,6 @@ footer .text-link:hover {
   }
   .contact-form label {
     text-align: left;
-  }
-  .timeline article {
-    padding: 24px;
   }
   .tech-band {
     padding: 48px 0;
