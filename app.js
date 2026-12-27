@@ -131,7 +131,7 @@ function projectGallery() {
   const toggle = one("#project-collection-toggle");
   let expanded = false;
   let opener;
-  function showProject(card) {
+  function showProject(card, back, source) {
     const clone = (selector) => one(selector, card).cloneNode(true);
     const title = document.createElement("h2");
     title.id = "dialog-title";
@@ -151,8 +151,13 @@ function projectGallery() {
       clone(".tags"),
       ...all(".project-links", card).map((links) => links.cloneNode(true)),
     );
-    opener = one(".details", card);
-    dialog.showModal();
+    if (back) {
+      one("#dialog-content").prepend(back);
+      back.focus({ preventScroll: true });
+    } else {
+      opener = source || one(".details", card);
+      dialog.showModal();
+    }
     dialog.scrollTop = 0;
   }
   one(".dialog-close").addEventListener("click", () => dialog.close());
@@ -161,6 +166,98 @@ function projectGallery() {
   });
   dialog.addEventListener("close", () => opener?.focus({ preventScroll: true }));
   // Keep the original text links for the dialog and the no-JavaScript layout.
+  // Derive matches from every project, including cards outside the current filter.
+  // data-tools stores additional technologies documented in the project repositories.
+  const aliases = new Map([
+    ["Java 21", "Java"], ["Express.js", "Express"], ["Shiny", "R Shiny"],
+    ["AWS EC2", "AWS"], ["Netlify Functions", "Netlify"], ["Netlify Blobs", "Netlify"]
+  ]);
+  const projectsByTool = new Map();
+  for (const card of cards) {
+    const stack = new Set(all(".tags span", card).map(tag => {
+      const name = tag.textContent.trim();
+      return aliases.get(name) || name;
+    }));
+    if (card.dataset.tools) card.dataset.tools.split("|").forEach(name => stack.add(name));
+    for (const link of all(".project-links a[href]", card)) {
+      const host = new URL(link.href).hostname;
+      if (host === "github.com") stack.add("GitHub");
+      if (host.endsWith(".vercel.app")) stack.add("Vercel");
+      if (host.endsWith(".streamlit.app")) stack.add("Streamlit Community Cloud");
+      if (host.endsWith(".connect.posit.cloud")) stack.add("Posit Connect Cloud");
+    }
+    if (stack.has("GitHub Actions")) stack.add("GitHub");
+    if (stack.has("GitHub")) stack.add("Git");
+    for (const name of stack) {
+      if (!projectsByTool.has(name)) projectsByTool.set(name, []);
+      projectsByTool.get(name).push(card);
+    }
+  }
+  const element = (tag, className, text) => {
+    const el = document.createElement(tag);
+    el.className = className;
+    if (text) el.textContent = text;
+    return el;
+  };
+  const countText = n => n === 1 ? "1 project" : n + " projects";
+  function showTool(name, matches, trigger, returnIndex) {
+    const heading = element("h2", "tool-heading", name);
+    heading.id = "dialog-title";
+    const list = element("ul", "tool-results");
+    for (const [index, card] of matches.entries()) {
+      const row = element("li", "tool-result");
+      const open = element("button", "tool-result-open");
+      open.type = "button";
+      const title = one("h3", card).textContent.trim();
+      open.setAttribute("aria-label", "View details for " + title);
+      const image = one(".cover img", card).cloneNode(false);
+      image.alt = "";
+      image.loading = "eager";
+      const info = element("span", "tool-result-info");
+      info.append(element("strong", "", title),
+        element("span", "", one(".project-detail .subtitle", card).textContent.trim()));
+      open.append(image, info, element("span", "tool-chevron", "›"));
+      open.addEventListener("click", () => {
+        const back = element("button", "tool-back", "← " + name + " projects");
+        back.type = "button";
+        back.addEventListener("click", () => showTool(name, matches, trigger, index));
+        showProject(card, back);
+      });
+      const links = element("div", "tool-result-links");
+      for (const link of all(".project-links a[href]", card)) {
+        const a = link.cloneNode(false);
+        const label = new URL(link.href).hostname === "github.com" ? "GitHub" : "Live demo";
+        a.textContent = label;
+        a.setAttribute("aria-label", title + " — " + label);
+        links.append(a);
+      }
+      row.append(open, links);
+      list.append(row);
+    }
+    opener = trigger;
+    one("#dialog-content").replaceChildren(element("p", "meta", countText(matches.length)), heading, list);
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+    if (returnIndex !== undefined) {
+      const button = all(".tool-result-open", list)[returnIndex];
+      button.focus({ preventScroll: true });
+      button.scrollIntoView({ block: "nearest", behavior: "instant" });
+    }
+  }
+  for (const tile of all("#skills .tool-tile")) {
+    const name = one("span", tile).textContent.trim();
+    const matches = projectsByTool.get(name);
+    if (!matches) continue;
+    const trigger = element("button", "tool-open", countText(matches.length));
+    trigger.type = "button";
+    trigger.setAttribute("aria-haspopup", "dialog");
+    trigger.setAttribute("aria-controls", dialog.id);
+    trigger.setAttribute("aria-label", name + " · " + countText(matches.length));
+    trigger.addEventListener("click", () => showTool(name, matches, trigger));
+    tile.classList.add("has-projects");
+    tile.append(trigger);
+  }
+
   const githubIcon = one('.socials a[href*="github.com"] svg');
   function addActions(card) {
     const links = all(".project-links a[href]", card).filter((link) => link.href.startsWith("https://"));
@@ -193,6 +290,18 @@ function projectGallery() {
     one("h3", card).after(button);
     one(".project-detail", card).hidden = true;
     addActions(card);
+  }
+  // Footer shortcuts open the same details, even when a project filter is active.
+  for (const link of all("[data-footer-project]")) {
+    const card = document.getElementById(link.hash.slice(1));
+    if (!card) continue;
+    link.setAttribute("aria-haspopup", "dialog");
+    link.setAttribute("aria-controls", dialog.id);
+    link.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      showProject(card, null, link);
+    });
   }
   gallery.classList.add("enhanced");
   gallery.tabIndex = -1;
@@ -366,6 +475,22 @@ function skillsTree() {
   sync();
 }
 
+function footerClock() {
+  const clock = one(".footer-time");
+  const time = one("time", clock);
+  const format = new Intl.DateTimeFormat("en-US", {
+    hour: "numeric", minute: "2-digit", timeZone: "Asia/Colombo"
+  });
+  function update() {
+    const now = new Date();
+    time.dateTime = now.toISOString();
+    time.textContent = format.format(now);
+  }
+  update();
+  clock.hidden = false;
+  setInterval(update, 30000);
+}
+
 themeSwitch();
 skillsTree();
 educationLights();
@@ -374,3 +499,4 @@ typeHeading();
 projectGallery();
 contact();
 scrollReveals();
+footerClock();
