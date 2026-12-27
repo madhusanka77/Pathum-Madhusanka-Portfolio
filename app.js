@@ -4,6 +4,30 @@ const one = (selector, root = document) => root.querySelector(selector);
 const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 
+function themeSwitch() {
+  const root = document.documentElement;
+  const control = one(".theme-switch");
+  const themeColor = one('meta[name="theme-color"]');
+  const key = "pathum-portfolio-theme";
+  function apply(value) {
+    const dark = value === "dark";
+    root.dataset.theme = dark ? "dark" : "light";
+    control.setAttribute("aria-checked", String(dark));
+    themeColor.content = dark ? "#101b2b" : "#fefafa";
+  }
+  apply(root.dataset.theme);
+  control.hidden = false;
+  control.addEventListener("click", () => {
+    apply(root.dataset.theme === "dark" ? "light" : "dark");
+    try {
+      localStorage.setItem(key, root.dataset.theme);
+    } catch { /* Storage may be unavailable in local previews. */ }
+  });
+  window.addEventListener("storage", (e) => {
+    if (e.key === key || e.key === null) apply(e.newValue);
+  });
+}
+
 function navigation() {
   const header = one(".site-header"),
     menu = one(".menu-toggle"),
@@ -96,49 +120,6 @@ function typeHeading() {
   motion.addEventListener("change", reset);
   document.addEventListener("visibilitychange", reset);
   reset();
-}
-
-function technologyList() {
-  const band = one(".tech-band"),
-    pills = one("#tech-pills"),
-    toggle = one(".tech-toggle");
-  const strip = one(".tech-marquee"),
-    track = one(".tech-track"),
-    pause = one(".pause");
-  const row = document.createElement("div");
-  row.className = "tech-row";
-  function labels(selector, tag, parent) {
-    const names = new Set(all(selector).map((item) => item.textContent.trim()));
-    for (const name of names) {
-      const label = document.createElement(tag);
-      label.textContent = name;
-      parent.append(label);
-    }
-  }
-  labels("#skills .tags span", "li", pills);
-  labels("#skills .skill-group:not([data-nontechnical]) .tags span", "span", row);
-  track.append(row, row.cloneNode(true));
-  band.hidden = toggle.hidden = false;
-  function speed() {
-    if (row.offsetWidth) track.style.animationDuration = Math.max(156, row.offsetWidth / 34) + "s";
-  }
-  speed();
-  if ("ResizeObserver" in window) new ResizeObserver(speed).observe(row);
-  toggle.addEventListener("click", () => {
-    const expand = pills.hidden;
-    pills.hidden = !expand;
-    strip.hidden = pause.hidden = expand;
-    toggle.setAttribute("aria-expanded", String(expand));
-    toggle.textContent = expand ? "Show less" : "See all skills";
-    if (!expand) band.scrollIntoView({ block: "nearest" });
-  });
-  pause.addEventListener("click", () => {
-    const paused = track.style.animationPlayState !== "paused";
-    track.style.animationPlayState = paused ? "paused" : "running";
-    pause.textContent = paused ? "▶" : "Ⅱ";
-    pause.title = paused ? "Resume scrolling" : "Pause scrolling";
-    pause.setAttribute("aria-label", pause.title);
-  });
 }
 
 function projectGallery() {
@@ -285,7 +266,7 @@ function scrollReveals() {
     },
     { threshold: 0.08 },
   );
-  all(".section-heading,.story,.focus-item,.skill-group,.timeline article,.credential,.contact-layout").forEach(
+  all(".section-heading,.story,.focus-item,.tool-tile,.timeline article,.credential,.contact-layout").forEach(
     (el) => {
       if (el.matches("article"))
         el.style.setProperty("--delay", (Array.from(el.parentNode.children).indexOf(el) % 3) * 100 + "ms");
@@ -294,9 +275,102 @@ function scrollReveals() {
   );
 }
 
+function educationLights() {
+  const map = one(".education-map");
+  if (!map) return;
+  const pins = all(".edu-pin", map);
+  let active = null;
+  function light(pin) {
+    if (active === pin) return;
+    active = pin;
+    for (const item of pins) {
+      const on = item === pin;
+      item.classList.toggle("is-lit", on);
+      document.getElementById(item.getAttribute("aria-controls")).classList.toggle("is-lit", on);
+    }
+  }
+  for (const pin of pins) {
+    pin.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "touch") light(pin);
+    });
+    pin.addEventListener("pointerleave", (event) => {
+      if (event.pointerType !== "touch" && active === pin) light(null);
+    });
+    pin.addEventListener("focus", () => {
+      if (pin.matches(":focus-visible")) light(pin);
+    });
+    pin.addEventListener("blur", () => {
+      if (active === pin) light(null);
+    });
+    pin.addEventListener("click", (event) => {
+      if (event.pointerType === "mouse") light(pin);
+      else light(active === pin ? null : pin);
+    });
+  }
+  document.addEventListener("pointerdown", (event) => {
+    if (active && !event.target.closest(".edu-pin")) light(null);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") light(null);
+  });
+}
+
+function skillsTree() {
+  const tree = one("#skills-tree");
+  if (!tree) return;
+
+  const view = one("#tree-viewport");
+  const zoom = one("#tree-zoom");
+  const toggle = one("#tree-toggle");
+  const small = matchMedia("(max-width: 960px)");
+  function setZoom(on) {
+    view.classList.toggle("is-zoomed", on);
+    zoom.setAttribute("aria-pressed", String(on));
+    zoom.title = on ? "Fit tree to screen" : "Zoom in";
+    if (on) {
+      view.tabIndex = 0;
+      view.scrollLeft = (view.scrollWidth - view.clientWidth) / 2;
+    } else {
+      view.removeAttribute("tabindex");
+      view.scrollLeft = 0;
+    }
+  }
+  zoom.addEventListener("click", () => setZoom(!view.classList.contains("is-zoomed")));
+  small.addEventListener("change", () => setZoom(false));
+  zoom.hidden = false;
+
+  if (!tree.pauseAnimations) return;
+  let paused = false;
+  let visible = !("IntersectionObserver" in window);
+  function sync() {
+    if (paused || motion.matches || !visible || document.hidden) tree.pauseAnimations();
+    else tree.unpauseAnimations();
+  }
+  tree.pauseAnimations();
+  tree.setCurrentTime(0);
+  toggle.hidden = false;
+  toggle.addEventListener("click", () => {
+    paused = !paused;
+    toggle.setAttribute("aria-pressed", String(paused));
+    toggle.title = paused ? "Resume animation" : "Pause animation";
+    sync();
+  });
+  motion.addEventListener("change", sync);
+  document.addEventListener("visibilitychange", sync);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(view);
+  }
+  sync();
+}
+
+themeSwitch();
+skillsTree();
+educationLights();
 navigation();
 typeHeading();
-technologyList();
 projectGallery();
 contact();
 scrollReveals();
