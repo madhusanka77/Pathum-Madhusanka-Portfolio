@@ -6,32 +6,43 @@
   root.id = 'pm-chat';
   const icon = (path) => '<svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg>';
   const chat = icon('<path d="M21 11.5a9 9 0 0 1-9 9 10 10 0 0 1-4-.85L3 21l1.45-4.8A9 9 0 1 1 21 11.5Z"/><path fill="currentColor" stroke="none" d="M12 5.5Q12.5 11 18 11.5 12.5 12 12 17.5 11.5 12 6 11.5 11.5 11 12 5.5Z"/>');
-  const next = icon('<path d="M6 18 18 6M7 6h11v11"/>');
+  const arrow = icon('<path d="m9 6 6 6-6 6"/>');
   const starters = [
-    ['Explore AI projects','Which AI projects has Pathum built?', '<path d="M3 6h7l2 2h9v12H3zM9 12l-2 2 2 2m6-4 2 2-2 2"/>'],
-    ['Skills & tools','What skills and tools does Pathum use?', '<path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/>'],
-    ['Internship availability','Is Pathum available for an internship?', '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 12q9 4 18 0M12 12v3"/>']
+    ['Show me AI projects','Which AI projects has Pathum built?', '<path d="M12 4c.8 6 2 7.2 8 8-6 .8-7.2 2-8 8-.8-6-2-7.2-8-8 6-.8 7.2-2 8-8ZM20 2v5m-2.5-2.5h5M3 17v4m-2-2h4"/>'],
+    ['Skills & tools','What skills and tools does Pathum use?', '<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>'],
+    ['Internship availability','Is Pathum available for an internship?', '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 12q9 4 18 0M12 12v3"/>'],
+    ['Get in touch','How can I contact Pathum?', '<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/>']
   ];
-  // The template below is static. Visitor and API text are always inserted as text nodes.
+  // Only static icons and UI strings use HTML. Messages are always plain text.
   root.innerHTML = `
     <button type="button" id="pm-launch" aria-haspopup="dialog" aria-controls="pm-window" aria-expanded="false" aria-label="Open Pathum’s AI assistant">${chat}</button>
     <aside id="pm-window" hidden role="dialog" aria-labelledby="pm-title">
-      <div class="pm-top"><span class="pm-logo">${chat}</span>
-        <div><h2 id="pm-title">Pathum’s assistant</h2><span id="pm-mode"></span></div>
-        <button type="button" id="pm-reset" aria-label="Clear chat" title="Clear chat">${icon('<path d="M4 4v6h6M4 10a8 8 0 1 1 1.8 7"/>')}</button>
-        <button type="button" id="pm-close" aria-label="Close chat">${icon('<path d="m6 6 12 12M18 6 6 18"/>')}</button>
+      <div class="pm-top">
+        <div class="pm-avatar" aria-hidden="true">P<span>.</span>M</div>
+        <div class="pm-identity"><h2 id="pm-title">Pathum’s assistant</h2><div id="pm-mode"></div></div>
+        <button type="button" id="pm-reset" aria-label="New chat" title="New chat">${icon('<path d="M12 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M9 15l.7-3.5 9-9a1.9 1.9 0 0 1 2.8 2.8l-9 9Z"/>')}</button>
+        <button type="button" id="pm-close" aria-label="Close chat" title="Close">${icon('<path d="m6 6 12 12M18 6 6 18"/>')}</button>
       </div>
-      <div class="pm-scroll">
-        <div id="pm-welcome">
-          <h3>Hi, how can I help?</h3>
-          <p>Ask me about Pathum’s projects, technical skills or background at SLIIT.</p>
+      <div class="pm-thread">
+        <div class="pm-scroll" tabindex="0" aria-label="Chat history">
+          <div id="pm-date">Today</div>
+          <div id="pm-welcome" class="pm-answer">
+            <p><strong>Hi there!</strong> 👋 I’m Pathum’s AI assistant.</p>
+            <p>Ask me about his projects, skills or studies at SLIIT.</p>
+          </div>
           <div id="pm-options"></div>
+          <div id="pm-log" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions"></div>
         </div>
-        <div id="pm-log" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions"></div>
+        <button type="button" id="pm-jump" hidden aria-label="Jump to latest message">${icon('<path d="m5 9 7 7 7-7"/>')}</button>
       </div>
       <div class="pm-bottom">
-        <form id="pm-form"><textarea rows="1" id="pm-input" aria-label="Ask about Pathum" placeholder="Ask about Pathum…" maxlength="500" required></textarea>
-          <button type="submit" id="pm-send" aria-label="Send question" disabled>${icon('<path d="M12 20V4m-7 7 7-7 7 7"/>')}</button>
+        <div id="pm-emoji-list" role="group" aria-label="Choose emoji" hidden></div>
+        <form id="pm-form">
+          <div class="pm-compose">
+            <button type="button" id="pm-emoji" aria-label="Emoji" aria-controls="pm-emoji-list" aria-expanded="false">${icon('<circle cx="12" cy="12" r="9"/><path d="M8 14q4 5 8 0M9 9v.5m6-.5v.5"/>')}</button>
+            <textarea rows="1" id="pm-input" aria-label="Ask about Pathum" placeholder="Type a message" maxlength="500" required></textarea>
+          </div>
+          <button type="submit" id="pm-send" aria-label="Send message" disabled>${icon('<path fill="currentColor" stroke="none" d="M3 2.8a.65.65 0 0 0-.92.74l2.33 7.02 10.45 1.42-10.45 1.45-2.33 7.03a.65.65 0 0 0 .92.75l19-8.58a.7.7 0 0 0 0-1.26Z"/>')}</button>
         </form>
         <p id="pm-note"></p>
       </div>
@@ -47,12 +58,69 @@
     el, title:text(el.querySelector('h3')), summary:text(el.querySelector('.summary')),
     tags:[...el.querySelectorAll('.tags span')].map(text)
   }));
+  const jump=$('#pm-jump'), options=$('#pm-options'), emojiList=$('#pm-emoji-list');
+  const stampFormat=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit'});
+  function stamp(parent, sent=false) {
+    const now=new Date(), meta=document.createElement('div'), time=document.createElement('time');
+    meta.className='pm-meta';
+    time.dateTime=now.toISOString();
+    time.textContent=stampFormat.format(now);
+    meta.append(time);
+    if (sent) {
+      const check=document.createElement('span');
+      check.className='pm-check';
+      check.setAttribute('role','img');
+      check.setAttribute('aria-label','Sending');
+      check.innerHTML=icon('<path d="m2 12 5 5L18 6"/><path d="m10 15 2 2L23 6"/>');
+      meta.append(check);
+    }
+    parent.append(meta);
+    return meta;
+  }
+  function welcome() {
+    const card=$('#pm-welcome');
+    card.querySelector('.pm-meta')?.remove();
+    stamp(card);
+    options.hidden=false;
+    $('#pm-date').textContent='Today';
+  }
   function setMode(local) {
-    $('#pm-mode').textContent = local ? 'Portfolio guide · Local answers' : 'AI portfolio guide';
-    $('#pm-note').textContent = offline ? 'Offline preview · Answers from the portfolio' :
+    $('#pm-mode').textContent=active ? 'Typing…' : local ? 'Portfolio guide' : 'AI portfolio guide';
+    $('#pm-note').textContent=offline ? 'Offline preview · Answers from the portfolio' :
       'Messages may go to Gemini. Avoid private details.';
   }
+  function emojis(open) {
+    emojiList.hidden=!open;
+    $('#pm-emoji').setAttribute('aria-expanded',String(open));
+  }
+  $('#pm-emoji').onclick=()=>emojis(emojiList.hidden);
+  for (const symbol of ['👋','😊','👍','🙌','👏','💡','🚀','💻','🤔','❤️','🎉','🙏']) {
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=symbol;
+    button.onclick=()=>{
+      const {selectionStart:start,selectionEnd:end}=box;
+      if (box.value.length-(end-start)+symbol.length<=box.maxLength) {
+        box.setRangeText(symbol,start,end,'end');
+        resize();
+      }
+      emojis(false);
+      box.focus({preventScroll:true});
+    };
+    emojiList.append(button);
+  }
+  function trackScroll() {
+    jump.hidden=!options.hidden || scroll.scrollHeight-scroll.scrollTop-scroll.clientHeight<48;
+  }
+  function latest() {
+    scroll.scrollTop=scroll.scrollHeight;
+    trackScroll();
+  }
+  jump.onclick=latest;
+  scroll.addEventListener('scroll',trackScroll,{passive:true});
+  if ('ResizeObserver' in window) new ResizeObserver(trackScroll).observe(scroll);
   setMode(offline);
+  let introduced=false;
   function fit() {
     const v=window.visualViewport;
     const lift = v ? Math.max(0,innerHeight-v.height-v.offsetTop) : 0;
@@ -86,12 +154,14 @@
   keepClear();
   function toggle(open) {
     fit();
+    emojis(false);
+    if (open && !introduced) { welcome(); introduced=true; }
     panel.hidden=!open;
     trigger.hidden=open;
     trigger.setAttribute('aria-expanded',String(open));
     if (open) {
       (matchMedia('(pointer: fine)').matches ? box : $('#pm-close')).focus({preventScroll:true});
-      scroll.scrollTop=scroll.scrollHeight;
+      if (options.hidden) latest(); else scroll.scrollTop=0;
     } else { keepClear(); trigger.focus({preventScroll:true}); }
   }
   window.visualViewport?.addEventListener('resize',fit);
@@ -99,9 +169,11 @@
   trigger.onclick=()=>toggle(true);
   $('#pm-close').onclick=()=>toggle(false);
   document.addEventListener('keydown',e=>{
+    if (e.key==='Escape' && !emojiList.hidden) { emojis(false); $('#pm-emoji').focus(); return; }
     if (!panel.hidden && e.key==='Escape' && !document.querySelector('dialog[open]')) toggle(false);
   });
   document.addEventListener('pointerdown',e=>{
+    if (!emojiList.hidden && !e.target.closest('#pm-emoji,#pm-emoji-list')) emojis(false);
     if (!panel.hidden && !root.contains(e.target)) toggle(false);
   });
   function resize() {
@@ -121,7 +193,9 @@
     active=null;
     history.length=0;
     log.replaceChildren();
-    $('#pm-welcome').hidden=false;
+    welcome();
+    emojis(false);
+    scroll.scrollTop=0;
     box.value='';
     resize();
     setMode(offline);
@@ -130,19 +204,39 @@
   function bubble(kind, message) {
     const el=document.createElement('div');
     el.className='pm-msg pm-'+kind;
-    el.textContent=message;
+    if (kind==='wait') {
+      el.setAttribute('aria-label','Assistant is typing');
+      el.innerHTML='<i></i><i></i><i></i>';
+    } else {
+      const content=document.createElement('span');
+      content.textContent=message;
+      content.dir='auto';
+      el.append(content);
+      if (kind!=='notice') stamp(el,kind==='user');
+    }
     log.append(el);
-    scroll.scrollTop=scroll.scrollHeight;
     return el;
   }
-  function action(label, fn, el, path) {
+  function action(label, fn, el, path, card) {
     const button=document.createElement('button');
     button.type='button';
     button.className='pm-link';
-    button.innerHTML=(path ? icon(path) : '')+'<span></span>'+next;
-    button.querySelector('span').textContent=label;
+    if (card) {
+      const source=card.el.querySelector('.cover img');
+      if (source) {
+        const img=document.createElement('img');
+        img.alt='';
+        img.src=source.getAttribute('src');
+        button.append(img);
+      }
+    }
+    if(path) button.insertAdjacentHTML('beforeend',icon(path));
+    const name=document.createElement('span');
+    name.textContent=label;
+    button.append(name);
+    if(!path) button.insertAdjacentHTML('beforeend',arrow);
     button.onclick=fn;
-    el.append(button);
+    el.insertBefore(button,el.querySelector('.pm-meta'));
   }
   function showLinks(q,reply,el) {
     const matched=cards.filter(c=>reply.toLowerCase().includes(c.title.toLowerCase()))
@@ -155,7 +249,7 @@
         dialog.addEventListener('close',()=>toggle(true),{once:true});
         button.click();
       } else location.hash='projects';
-    }, el);
+    }, el, null, c);
     const sections=[
       [/contact|email|intern|available|hire|සම්බන්ධ|පුහුණු/i,'Contact Pathum','contact'],
       [/certif|credential|සහතික/i,'Certifications','credentials'],
@@ -182,6 +276,7 @@
   // Document-only answers also work when opening the HTML directly or during an API outage.
   function lookup(q) {
     const lower=q.toLowerCase();
+    if (/^(hi|hello|hey|👋|හායි)[!. 👋]*$/iu.test(q)) return 'Hello! What would you like to know about Pathum? I can show you projects, skills or contact details.';
     const project=cards.find(c=>lower.includes(c.title.toLowerCase().replace(/ ai$/,'')));
     if (project) return project.title+' — '+project.summary.replace(/^I /,'Pathum ')+'\n\n'+project.tags.join(' · ');
     if (/intern|hire|opportunit|available|contact|mail|reach|සම්බන්ධ/i.test(q))
@@ -205,11 +300,14 @@
     if (!q || active) return;
     const controller=new AbortController();
     active=controller;
-    $('#pm-welcome').hidden=true;
+    options.hidden=true;
+    emojis(false);
+    setMode(offline);
     box.value='';
     resize();
-    bubble('user',q);
-    const waiting=bubble('wait','Looking that up…');
+    const sent=bubble('user',q);
+    const waiting=bubble('wait');
+    latest();
     let local=offline, reply, notice='';
     const timer=setTimeout(()=>controller.abort(),20000);
     try {
@@ -221,7 +319,10 @@
         const data=await res.json();
         if (typeof data.reply!=='string' || !data.reply.trim()) throw new Error();
         reply=data.reply;
-      } else reply=lookup(q);
+       } else {
+        await new Promise(done=>setTimeout(done,520));
+        reply=lookup(q);
+      }
     } catch {
       local=true;
       reply=lookup(q);
@@ -229,7 +330,11 @@
     } finally {clearTimeout(timer);}
     if (active!==controller) return;
     active=null;
+    const following=scroll.scrollHeight-scroll.scrollTop-scroll.clientHeight<60;
     waiting.remove();
+    const check=sent.querySelector('.pm-check');
+    check.setAttribute('aria-label','Answered');
+    check.classList.add('pm-answered');
     setMode(local);
     if (notice) bubble('notice',notice);
     if (!local) {
@@ -239,7 +344,8 @@
     const response=bubble('answer',reply);
     showLinks(q,reply,response);
     while(log.children.length>60) log.firstElementChild.remove();
-    scroll.scrollTop=Math.min(scroll.scrollHeight,response.offsetTop);
+    if (following) scroll.scrollTop=Math.min(scroll.scrollHeight, response.offsetTop-12);
+    trackScroll();
     resize();
   }
   for (const [label,question,path] of starters) action(label,()=>ask(question),$('#pm-options'),path);
