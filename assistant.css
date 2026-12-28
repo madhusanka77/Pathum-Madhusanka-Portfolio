@@ -253,27 +253,15 @@
 #pm-chat #pm-prefs-close {width:30px;height:30px;border-radius:50%;color:var(--pm-muted)}
 #pm-chat .pm-voice-row {font-size:13px;font-weight:600;padding:11px 0;border-bottom:1px solid var(--pm-rule)}
 #pm-chat #pm-lang {font:inherit;font-size:13px;color:var(--pm-text);background:var(--pm-bar);border:1px solid var(--pm-rule);border-radius:9px;padding:7px 6px}
-#pm-chat #pm-auto {
-  appearance:none;display:block;width:40px;height:24px;border:0;
-  background:var(--pm-muted);margin:0;padding:3px;cursor:pointer;border-radius:20px;
-}
-#pm-auto:before {content:"";display:block;width:18px;height:18px;background:white;border-radius:50%}
-#pm-chat #pm-auto:checked {background:var(--pm-coral)}
-#pm-chat #pm-auto:checked:before {transform:translateX(16px);background:#082a4a}
 #pm-voice-info {font-size:12px;line-height:1.5;color:var(--pm-muted);margin:12px 0 0}
-#pm-chat .pm-answer .pm-meta {margin:1px -2px -3px -4px;min-height:25px}
-#pm-chat .pm-play {width:32px;height:27px;border-radius:15px;margin-right:auto;color:var(--pm-muted);position:relative}
-#pm-chat .pm-play::after {content:"";position:absolute;inset:-4px -3px}
-#pm-chat .pm-play svg {width:17px;height:17px}
-#pm-chat .pm-play:hover,#pm-chat .pm-play[aria-pressed=true],#pm-chat #pm-mic:hover {color:var(--red);background:var(--pm-sent)}
+#pm-chat #pm-mic:hover {color:var(--red);background:var(--pm-sent)}
 #pm-chat .pm-compose {padding-right:2px}
 #pm-chat #pm-mic {color:var(--pm-text);width:40px;height:40px;border-radius:50%;align-self:center}
 #pm-chat #pm-mic[aria-pressed=true] {background:var(--pm-coral);color:#062e55}
-#pm-chat #pm-mic:disabled,#pm-chat #pm-auto:disabled {opacity:.45;cursor:default}
+#pm-chat #pm-mic:disabled {opacity:.45;cursor:default}
 #pm-chat.pm-recording .pm-compose {border-color:var(--pm-coral)}
 #pm-chat.pm-recording #pm-emoji,#pm-chat.pm-recording #pm-send {display:none}
 #pm-chat.pm-recording #pm-input {padding-left:15px}
-#pm-chat.pm-recording .pm-play {pointer-events:none;opacity:.55}
 #pm-chat #pm-voice-status {font-size:12.5px;margin:0 2px 9px;line-height:1.45;color:var(--pm-text)}
 #pm-chat #pm-listen {display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;padding:0 3px 6px}
 #pm-chat #pm-cancel-voice {margin-left:auto;min-height:32px;color:var(--red);padding-inline:5px}
