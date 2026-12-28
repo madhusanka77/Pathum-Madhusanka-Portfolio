@@ -1878,7 +1878,11 @@ textarea {
   --shadow: 0 8px 30px #02071142;
 }
 [data-theme="dark"] #home { background-color: var(--white); }
-[data-theme="dark"] .site-header { box-shadow: 0 1px #ffffff0c; }
+[data-theme="dark"] .site-header {
+  /* Use the hero background for the header and its mobile menu. */
+  --warm: var(--white);
+  box-shadow: none;
+}
 [data-theme="dark"] .skip-link { background: var(--surface); }
 [data-theme="dark"] :is(.primary, .primary:hover, .secondary:hover, .dialog-close:hover) {
   color: #101b2b;
