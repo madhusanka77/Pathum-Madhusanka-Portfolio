@@ -25,7 +25,7 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --serif: "Playfair Display", Georgia, serif;
   --bar: clamp(96px, 7.25vw, 114px);
-  --content-width: 1350px;
+  --content-width: 1720px;
   --body-size: clamp(15.5px, 1.37vw, 19px);
   --small-size: clamp(15px, 1.2vw, 17px);
   --label-size: clamp(14px, 1.1vw, 15.5px);
@@ -1773,6 +1773,24 @@ textarea {
     width: 102%;
   }
 }
+/* On wide desktops keep the copy and portrait balanced within the wider page. */
+@media (min-width: 1500px) {
+  .hero {
+    grid-template-columns: 5% 52% 43%;
+  }
+  .hero-copy h1 {
+    font-size: clamp(78px, 4.95vw, 94px);
+  }
+  .hero-copy p {
+    max-width: clamp(642px, 42vw, 785px);
+    font-size: clamp(19px, 1.14vw, 21px);
+  }
+  .hero .portrait {
+    justify-self: end;
+    width: 100%;
+    max-width: max(606px, calc((100svh - var(--bar)) * 0.845));
+  }
+}
 @media (min-width: 768px) and (max-width: 960px) {
   .portrait {
     width: 105%;
@@ -1841,7 +1859,7 @@ textarea {
   .nav-wrap {
     grid-template-columns: auto minmax(0,1fr) auto auto;
     column-gap: clamp(14px,1.65vw,30px);
-    width: min(94%, 1540px);
+    width: min(94%, clamp(1540px, 90%, var(--content-width)));
   }
   #navigation {
     gap: clamp(14px,1.7vw,32px);
