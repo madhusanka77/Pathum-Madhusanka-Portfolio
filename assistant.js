@@ -20,8 +20,19 @@
       <div class="pm-top">
         <div class="pm-avatar" aria-hidden="true">P<span>.</span>M</div>
         <div class="pm-identity"><h2 id="pm-title">Pathum’s assistant</h2><div id="pm-mode"></div></div>
+        <button type="button" id="pm-voice-settings" aria-label="Voice settings" title="Voice settings" aria-controls="pm-voice-panel" aria-expanded="false">${icon('<path d="M3 10v4m4.5-8v12M12 3v18m4.5-14v10M21 9v6"/>')}</button>
         <button type="button" id="pm-reset" aria-label="New chat" title="New chat">${icon('<path d="M12 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M9 15l.7-3.5 9-9a1.9 1.9 0 0 1 2.8 2.8l-9 9Z"/>')}</button>
         <button type="button" id="pm-close" aria-label="Close chat" title="Close">${icon('<path d="m6 6 12 12M18 6 6 18"/>')}</button>
+      </div>
+      <div id="pm-voice-panel" hidden role="group" aria-label="Voice settings">
+        <div class="pm-voice-title"><strong>Voice settings</strong>
+          <button type="button" id="pm-prefs-close" aria-label="Close voice settings">${icon('<path d="m6 6 12 12M18 6 6 18"/>')}</button>
+        </div>
+        <label class="pm-voice-row">Mic language
+          <select id="pm-lang"><option value="en-US">English</option><option value="si-LK" lang="si">සිංහල</option></select>
+        </label>
+        <label class="pm-voice-row">Read replies aloud<input type="checkbox" role="switch" id="pm-auto"/></label>
+        <p id="pm-voice-info">Tap the mic to dictate. Review the text before sending. Your browser may process speech online. Voices depend on your device.</p>
       </div>
       <div class="pm-thread">
         <div class="pm-scroll" tabindex="0" aria-label="Chat history">
@@ -37,10 +48,16 @@
       </div>
       <div class="pm-bottom">
         <div id="pm-emoji-list" role="group" aria-label="Choose emoji" hidden></div>
+        <p id="pm-voice-status" role="status" hidden></p>
+        <div id="pm-listen" hidden><span class="pm-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span id="pm-phase" role="status"></span>
+          <button type="button" id="pm-cancel-voice">Cancel</button>
+        </div>
         <form id="pm-form">
           <div class="pm-compose">
             <button type="button" id="pm-emoji" aria-label="Emoji" aria-controls="pm-emoji-list" aria-expanded="false">${icon('<circle cx="12" cy="12" r="9"/><path d="M8 14q4 5 8 0M9 9v.5m6-.5v.5"/>')}</button>
             <textarea rows="1" id="pm-input" aria-label="Ask about Pathum" placeholder="Type a message" maxlength="500" required></textarea>
+            <button type="button" id="pm-mic" aria-label="Voice input" aria-describedby="pm-voice-info" title="Voice input" aria-pressed="false"></button>
           </div>
           <button type="submit" id="pm-send" aria-label="Send message" disabled>${icon('<path fill="currentColor" stroke="none" d="M3 2.8a.65.65 0 0 0-.92.74l2.33 7.02 10.45 1.42-10.45 1.45-2.33 7.03a.65.65 0 0 0 .92.75l19-8.58a.7.7 0 0 0 0-1.26Z"/>')}</button>
         </form>
@@ -60,6 +77,211 @@
   }));
   const jump=$('#pm-jump'), options=$('#pm-options'), emojiList=$('#pm-emoji-list');
   const stampFormat=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit'});
+  // The server receives only a reviewed text message, never the microphone stream.
+  const Recognition=window.SpeechRecognition || window.webkitSpeechRecognition;
+  const synth=window.speechSynthesis;
+  const canRead=!!(synth && window.SpeechSynthesisUtterance);
+  const mic=$('#pm-mic'), prefs=$('#pm-voice-panel'), prefButton=$('#pm-voice-settings');
+  const language=$('#pm-lang'), autoRead=$('#pm-auto'), status=$('#pm-voice-status');
+  const level=$('#pm-listen'), phase=$('#pm-phase');
+  const clipIcon=icon('<path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q6 6 0 12"/>');
+  const stopIcon=icon('<rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" stroke="none"/>');
+  const micIcon=icon('<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-4 0h8"/>');
+  mic.innerHTML=micIcon;
+  let listening=null, reading=null, feedbackTimer;
+  function feedback(msg='') {
+    clearTimeout(feedbackTimer);
+    status.textContent=msg;
+    status.hidden=!msg;
+    if(msg) feedbackTimer=setTimeout(()=>feedback(),6500);
+  }
+  function showPrefs(open) {
+    prefs.hidden=!open;
+    prefButton.setAttribute('aria-expanded',String(open));
+    if(open) { emojis(false); feedback(); }
+  }
+  prefButton.onclick=()=>showPrefs(prefs.hidden);
+  $('#pm-prefs-close').onclick=()=>{showPrefs(false);prefButton.focus({preventScroll:true});};
+  document.addEventListener('pointerdown',e=>{
+    if(!prefs.hidden && !prefs.contains(e.target) && !prefButton.contains(e.target)) showPrefs(false);
+  });
+  if(!Recognition) $('#pm-voice-info').textContent='This browser does not support dictation. Try the microphone on your keyboard.';
+  if(!canRead) {autoRead.disabled=true; $('#pm-voice-info').textContent+=' Read aloud is not supported here.';}
+  language.onchange=()=>{feedback();};
+  autoRead.onchange=()=>{if(!autoRead.checked) stopReading();};
+  function readerState(button,on) {
+    button.innerHTML=on ? stopIcon : clipIcon;
+    button.title=on ? 'Stop reading' : 'Read aloud';
+    button.setAttribute('aria-label',button.title);
+    button.setAttribute('aria-pressed',String(on));
+  }
+  function stopReading() {
+    if(!reading) return;
+    const old=reading;
+    reading=null;
+    readerState(old.button,false);
+    clearTimeout(old.timer);
+    synth.cancel();
+  }
+  function read(button,content) {
+    const same=reading?.button===button;
+    stopReading();
+    if(same || listening || panel.hidden || document.hidden) return;
+    if(!canRead) return feedback('Read aloud is unavailable in this browser.');
+    feedback();
+    const clean=content.replace(/https?:\/\/\S+/gi,'').replace(/[*_`#👋]/gu,'').trim();
+    if(!clean) return;
+    const lang=/[\u0d80-\u0dff]/.test(clean) ? 'si-LK' : 'en-US';
+    const voices=synth.getVoices();
+    const voice=voices.find(v=>v.lang.toLowerCase().replace('_','-')===lang.toLowerCase()) ||
+      voices.find(v=>v.lang.toLowerCase().split(/[-_]/)[0]===lang.slice(0,2));
+    const unavailable=lang==='si-LK' ? 'No Sinhala voice available. Check your device’s speech settings.' : 'No English voice available. Check your device’s speech settings.';
+    if(!voice && voices.length) return feedback(unavailable);
+    // Short utterances also work with engines that truncate long replies.
+    const parts=[];
+    let rest=clean;
+    while(rest.length>155) {
+      let end=rest.lastIndexOf(' ',155);
+      if(end<55) end=150;
+      parts.push(rest.slice(0,end));
+      rest=rest.slice(end).trimStart();
+    }
+    parts.push(rest);
+    const state={button};
+    reading=state;
+    readerState(button,true);
+    function finish(reason) {
+      if(reading!==state) return;
+      clearTimeout(state.timer);
+      reading=null;
+      readerState(button,false);
+      if(reason) feedback(reason);
+    }
+    function next() {
+      if(reading!==state) return;
+      clearTimeout(state.timer);
+      if(!parts.length) return finish();
+      const utterance=new SpeechSynthesisUtterance(parts.shift());
+      utterance.lang=lang;
+      if(voice) utterance.voice=voice;
+      state.utterance=utterance;
+      utterance.onend=next;
+      utterance.onerror=e=>finish(e.error==='language-unavailable' || e.error==='voice-unavailable' ? unavailable :
+        'Could not play this reply. Tap the speaker to retry.');
+      state.timer=setTimeout(()=>{
+        if(reading===state) {stopReading();feedback('Playback stopped. Tap the speaker to try again.');}
+      },35000);
+      try { synth.speak(utterance); } catch { finish(unavailable); }
+    }
+    next();
+  }
+  function attachPlayer(meta,message) {
+    const player=document.createElement('button');
+    player.type='button';
+    player.className='pm-play';
+    readerState(player,false);
+    player.onclick=()=>read(player,message);
+    meta.prepend(player);
+  }
+  function voiceUI(on) {
+    level.hidden=!on;
+    mic.innerHTML=on?stopIcon:micIcon;
+    mic.title=on?'Finish dictation':'Voice input';
+    mic.setAttribute('aria-label',mic.title);
+    mic.setAttribute('aria-pressed',String(on));
+    box.readOnly=on;
+    $('#pm-emoji').disabled=on;
+    prefButton.disabled=on;
+    options.inert=on;
+    root.classList.toggle('pm-recording',on);
+    resize();
+  }
+  function finishVoice(session,cancel=false,msg='') {
+    if(session!==listening || !session) return;
+    clearTimeout(session.limit);
+    clearTimeout(session.stopTimer);
+    listening=null;
+    if(cancel) box.value=session.draft;
+    voiceUI(false);
+    try { session.rec.abort(); } catch {}
+    if(!cancel) {
+      box.setSelectionRange(box.value.length,box.value.length);
+      box.scrollTop=box.scrollHeight;
+    }
+    feedback(msg);
+  }
+  function cancelVoice() {
+    if(listening) finishVoice(listening,true);
+  }
+  function stopVoice() {
+    const s=listening;
+    if(!s || s.stopping) return;
+    s.stopping=true;
+    phase.textContent='Finishing…';
+    s.stopTimer=setTimeout(()=>finishVoice(s,false,s.heard?'':'No speech detected. Try again.'),2200);
+    try { s.rec.stop(); } catch { finishVoice(s); }
+  }
+  function startVoice() {
+    if(listening) return stopVoice();
+    if(active) return;
+    emojis(false);
+    showPrefs(false);
+    stopReading();
+    feedback();
+    if(!Recognition) return feedback('Voice input is unavailable here. Try your keyboard’s mic or type a message.');
+    if(box.value.length>=box.maxLength-1) return feedback('The message is full. Shorten it before speaking.');
+    let rec;
+    try {rec=new Recognition();} catch {return feedback('Voice input is unavailable here. You can still type.');}
+    const s={rec,draft:box.value,heard:false};
+    listening=s;
+    rec.lang=language.value;
+    rec.continuous=false;
+    rec.interimResults=true;
+    rec.maxAlternatives=1;
+    box.blur();
+    phase.textContent='Starting mic…';
+    voiceUI(true);
+    rec.onstart=()=>{
+      if(listening!==s || s.stopping) return;
+      phase.textContent=rec.lang==='si-LK'?'Listening · සිංහල':'Listening · English';
+    };
+    rec.onresult=event=>{
+      if(listening!==s) return;
+      const transcript=Array.from(event.results,r=>r[0].transcript.trim()).filter(Boolean).join(' ').trim();
+      if(!transcript) return;
+      s.heard=true;
+      const combined=s.draft + (s.draft && !/\s$/.test(s.draft)?' ':'') + transcript;
+      box.value=combined.slice(0,box.maxLength).replace(/[\ud800-\udbff]$/,'');
+      resize();
+      box.scrollTop=box.scrollHeight;
+      if(combined.length>box.maxLength) finishVoice(s,false,'Message clipped to 500 characters. Check it before sending.');
+    };
+    rec.onend=()=>finishVoice(s,false,s.heard?'':'No speech detected. Tap the mic to try again.');
+    rec.onerror=e=>{
+      const issues={
+        'not-allowed':'Mic access blocked. Allow microphone access for this site or type instead.',
+        'service-not-allowed':'Speech access is blocked here. Try the live site or your keyboard mic.',
+        'network':'Speech service unavailable. Check your connection or type instead.',
+        'audio-capture':'No microphone detected. Check your audio input.',
+        'no-speech':'No speech detected. Tap the mic to try again.',
+        'language-not-supported':'Language unavailable. Change the language in Voice settings.'
+      };
+      finishVoice(s,false,issues[e.error] || 'Dictation stopped. Try again or type your message.');
+    };
+    s.limit=setTimeout(stopVoice,30000);
+    try {rec.start();} catch {finishVoice(s,true,'Could not start the mic. Try the live site or type your question.');}
+  }
+  function quiet() {
+    cancelVoice();
+    stopReading();
+    showPrefs(false);
+    feedback();
+  }
+  mic.onclick=startVoice;
+  $('#pm-cancel-voice').onclick=cancelVoice;
+  window.addEventListener('pagehide',quiet);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden) quiet();});
+  if(canRead) synth.getVoices();
   function stamp(parent, sent=false) {
     const now=new Date(), meta=document.createElement('div'), time=document.createElement('time');
     meta.className='pm-meta';
@@ -80,7 +302,7 @@
   function welcome() {
     const card=$('#pm-welcome');
     card.querySelector('.pm-meta')?.remove();
-    stamp(card);
+    attachPlayer(stamp(card),Array.from(card.querySelectorAll('p'),text).join(' '));
     options.hidden=false;
     $('#pm-date').textContent='Today';
   }
@@ -153,6 +375,7 @@
   window.addEventListener('resize',keepClear);
   keepClear();
   function toggle(open) {
+    if(!open) quiet();
     fit();
     emojis(false);
     if (open && !introduced) { welcome(); introduced=true; }
@@ -169,6 +392,11 @@
   trigger.onclick=()=>toggle(true);
   $('#pm-close').onclick=()=>toggle(false);
   document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && !panel.hidden) {
+      if(!prefs.hidden) {showPrefs(false);prefButton.focus();return;}
+      if(listening) {cancelVoice();return;}
+      if(reading) {stopReading();return;}
+    }
     if (e.key==='Escape' && !emojiList.hidden) { emojis(false); $('#pm-emoji').focus(); return; }
     if (!panel.hidden && e.key==='Escape' && !document.querySelector('dialog[open]')) toggle(false);
   });
@@ -179,7 +407,9 @@
   function resize() {
     box.style.height='auto';
     box.style.height=Math.min(94,box.scrollHeight)+'px';
-    send.disabled=!!active || !box.value.trim();
+    send.disabled=!!active || !!listening || !box.value.trim();
+    mic.disabled=!!active;
+    if (!listening) mic.title=language.value==='si-LK' ? 'Voice input (සිංහල)' : 'Voice input (English)';
   }
   box.addEventListener('input',resize);
   box.addEventListener('keydown',e=>{
@@ -189,6 +419,7 @@
     }
   });
   $('#pm-reset').onclick=()=>{
+    quiet();
     active?.abort();
     active=null;
     history.length=0;
@@ -212,7 +443,8 @@
       content.textContent=message;
       content.dir='auto';
       el.append(content);
-      if (kind!=='notice') stamp(el,kind==='user');
+      if(kind==='answer') attachPlayer(stamp(el),message);
+      if(kind==='user') stamp(el,true);
     }
     log.append(el);
     return el;
@@ -297,7 +529,8 @@
     return 'I can show you Pathum’s projects, education, certificates, skills or contact details. Try “Tell me about OceanLens” or “Is Pathum available for an internship?”';
   }
   async function ask(q) {
-    if (!q || active) return;
+    if (!q || active || listening) return;
+    quiet();
     const controller=new AbortController();
     active=controller;
     options.hidden=true;
@@ -343,6 +576,7 @@
     }
     const response=bubble('answer',reply);
     showLinks(q,reply,response);
+    if(autoRead.checked && !panel.hidden && !document.hidden && !reading) read(response.querySelector('.pm-play'),reply);
     while(log.children.length>60) log.firstElementChild.remove();
     if (following) scroll.scrollTop=Math.min(scroll.scrollHeight, response.offsetTop-12);
     trackScroll();
