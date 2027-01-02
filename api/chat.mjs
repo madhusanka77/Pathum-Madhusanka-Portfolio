@@ -100,6 +100,31 @@ const profile = {
   ],
   "projects": [
     {
+      "title": "TestPilot AI",
+      "type": "Individual project · Jan 2027",
+      "description": "I built TestPilot AI to catch browser regressions and show exactly what went wrong. Each failed check includes the expected result, what happened and a snapshot of the page.",
+      "tech": [
+        "Python",
+        "Playwright",
+        "FastAPI",
+        "JavaScript",
+        "Qwen2.5",
+        "NumPy",
+        "Docker",
+        "GitHub Actions",
+        "Vercel",
+        "HTML",
+        "CSS"
+      ],
+      "details": [
+        "Built a live demo that runs checks on five sample builds. Try the original storefront, then switch to the fixed version to verify the repairs.",
+        "Used a Naive Bayes classifier to prioritize checks based on the tester’s focus. The desktop version can also use Qwen2.5 locally.",
+        "Added selector recovery for renamed buttons. When two controls match, TestPilot stops the action and reports the ambiguity.",
+        "Built the desktop runner with FastAPI and Playwright to test localhost apps, compare desktop and mobile screenshots and export replayable Python tests.",
+        "The web demo stores run history in the visitor’s browser. The portfolio card links to the live demo and the desktop source on GitHub."
+      ]
+    },
+    {
       "title": "OceanLens",
       "type": "Individual project · Dec 2026",
       "description": "I built an ocean activity intelligence platform focused on Sri Lanka, combining fishing activity exploration, marine environmental analytics, interactive maps and machine learning tools.",

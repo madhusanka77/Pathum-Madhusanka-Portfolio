@@ -286,7 +286,7 @@ M666 141 L671 140 Q675 123 688 117 Q674 122 666 141 Z"
             </p>
           </div>
           <div aria-label="Filter projects" class="filter-row" hidden="" role="group">
-            <button aria-pressed="true" class="filter" data-filter="all">All projects <span>14</span></button>
+            <button aria-pressed="true" class="filter" data-filter="all">All projects <span>15</span></button>
             <button aria-pressed="false" class="filter" data-filter="ai">AI &amp; Data</button>
             <button aria-pressed="false" class="filter" data-filter="fullstack">Full-stack</button>
             <button aria-pressed="false" class="filter" data-filter="mobile">Mobile &amp; Cloud</button>
@@ -296,6 +296,45 @@ M666 141 L671 140 Q675 123 688 117 Q674 122 666 141 Z"
           <div class="gallery">
             <div class="viewport">
               <div id="project-grid">
+                <article class="project-card" id="project-testpilot" data-tools="HTML|CSS" data-categories="qa ai fullstack">
+                  <div class="cover">
+                    <img src="assets/projects/testpilot-ai.webp" alt="TestPilot AI — Browser testing"
+                         width="1200" height="675" loading="lazy" />
+                  </div>
+                  <div class="project-body">
+                    <h3>TestPilot AI</h3>
+                    <p class="summary">I built TestPilot AI to catch browser regressions and show exactly what went wrong. Each failed check includes the expected result, what happened and a snapshot of the page.</p>
+                    <div class="project-detail">
+                      <p class="meta">Individual project · Jan 2027</p>
+                      <h4 class="subtitle">AI-assisted browser testing</h4>
+                      <p class="role">QA automation, machine learning and full-stack development</p>
+                      <h4>Technical highlights</h4>
+                      <ul>
+                        <li>Built a live demo that runs checks on five sample builds. Try the original storefront, then switch to the fixed version to verify the repairs.</li>
+                        <li>Used a Naive Bayes classifier to prioritize checks based on the tester’s focus. The desktop version can also use Qwen2.5 locally.</li>
+                        <li>Added selector recovery for renamed buttons. When two controls match, TestPilot stops the action and reports the ambiguity.</li>
+                        <li>Built the desktop runner with FastAPI and Playwright to test localhost apps, compare desktop and mobile screenshots and export replayable Python tests.</li>
+                      </ul>
+                      <h4>Technology stack</h4>
+                    </div>
+                    <div class="tags">
+                      <span>Python</span><span>Playwright</span><span>FastAPI</span><span>JavaScript</span><span>Qwen2.5</span><span>NumPy</span><span>Docker</span><span>GitHub Actions</span><span>Vercel</span>
+                    </div>
+                    <button class="details" hidden type="button" aria-haspopup="dialog" aria-label="Project details for TestPilot AI">
+                      View details <span aria-hidden="true">→</span>
+                    </button>
+                    <div class="project-links">
+                      <a href="https://testpilot-ai-sage.vercel.app/" target="_blank" rel="noopener noreferrer"
+                         aria-label="TestPilot AI — Open live demo">Open live demo
+                        <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                          <path d="M3 13 13 3M4 3h9v9" /></svg></a>
+                      <a href="https://github.com/madhusanka77/TestPilot-AI" target="_blank" rel="noopener noreferrer"
+                         aria-label="TestPilot AI — View GitHub repository">View GitHub repository
+                        <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                          <path d="M3 13 13 3M4 3h9v9" /></svg></a>
+                    </div>
+                  </div>
+                </article>
                 <article class="project-card" id="project-oceanlens" data-tools="Pandas|Scikit-learn|HTML|CSS" data-categories="ai fullstack">
                   <div class="cover">
                     <img
